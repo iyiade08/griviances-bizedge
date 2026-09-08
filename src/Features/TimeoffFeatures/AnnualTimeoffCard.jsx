@@ -74,7 +74,7 @@ const AnnualTimeoffCard = forwardRef((props, ref) => {
   return (
     <div
       ref={scrollRef}
-      className="flex gap-6 overflow-x-auto scroll-smooth snap-x snap-mandatory scrollbar-hide"
+      className="flex gap-2  overflow-x-auto scroll-smooth snap-x snap-mandatory scrollbar-hide"
     >
       {timeoffCards.map((timeoffCard) => {
         const percentage = timeoffCard.days / timeoffCard.totalDays;
@@ -83,7 +83,7 @@ const AnnualTimeoffCard = forwardRef((props, ref) => {
         return (
           <div
             key={timeoffCard.id}
-            className="flex flex-col items-center gap-4 bg-white rounded-xl shadow-sm border border-gray-100 p-6 w-64 shrink-0 snap-start"
+            className="flex flex-col items-center gap-4 bg-white rounded-xl z-10 shadow-xl border border-[#E1E1E1] p-6 w-64 shrink-0 snap-start"
           >
             <h3 className="text-gray-800 font-semibold text-lg">
               {timeoffCard.name}

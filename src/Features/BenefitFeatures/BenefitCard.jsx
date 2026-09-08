@@ -31,48 +31,53 @@ const BenefitCard = ({ className }) => {
 
   return (
     <div
-      className={`flex flex-col bg-[#fff] shadow-lg rounded-lg p-4 space-y-3 ${className}`}
+      className={`flex flex-col bg-[#fff] border w-[703px] shadow-xl justify-center rounded-xl p-6 space-y-3 ${className}`}
     >
-      <p className="text-[#000] capitalize font-bold text-xl">benefits</p>
+      <p className="text-[#000] capitalize font-bold text-[22px]">benefits</p>
 
-      <div className="grid grid-cols-2 gap-4">
+      <div className="grid grid-cols-2  gap-2">
         {benefitCards.map((benefitCard) => (
           <div
             key={benefitCard.id}
-            className="bg-[#fff] rounded-lg border border-gray-200 flex flex-col gap-3 p-3"
+            className="bg-[#fff] rounded-xl shadow-xl z-10 border border-[#E1E1E1] flex flex-col gap-3 p-3"
           >
-            <div className="flex gap-2 justify-center items-start">
+            <div className="flex gap-4 justify-start items-start">
               <div
-                className="w-10 h-10 shrink-0 flex items-center justify-center  rounded-lg"
+                className="w-[59px] h-[61px] shrink-0 flex items-center justify-center  rounded-lg"
                 style={{ backgroundColor: benefitCard.avatarBgColor }}
               >
-                <img src={benefitCard.avatar} className="w-6 h-6" />
+                <img
+                  src={benefitCard.avatar}
+                  className="w-[28px] h-[20px] object-contain"
+                />
               </div>
-              <div className="flex flex-col gap-0.5">
-                <p className="font-bold text-sm text-[#000]">
+              <div className="flex flex-col justify-center gap-0.5 ">
+                <p className="font-bold capitalize text-[15px] text-[#545454]">
                   {benefitCard.name}
                 </p>
-                <p className="text-xs text-[#878787]">{benefitCard.company}</p>
-                <p className="text-xs text-[#878787]">
+                <p className="text-[12px] capitalize text-[#878787]">
+                  {benefitCard.company}
+                </p>
+                <p className="text-[#878787] text-[12px]">
                   {benefitCard.dependents}
                 </p>
               </div>
             </div>
 
-            <button className="flex items-center justify-center gap-2 py-2 rounded-md">
+            <button className="flex items-center justify-center gap-1 py-2 rounded-md">
               <Globe
-                className="w-4 h-4"
+                className="w-[12px] h-[12px] object-contain"
                 style={{ color: benefitCard.visitWebsiteTextColor }}
               />
               <p
-                className="text-sm font-medium"
+                className="text-[12px] font-medium"
                 style={{ color: benefitCard.visitWebsiteTextColor }}
               >
                 Visit Website
               </p>
             </button>
 
-            <button className="text-sm text-[#000] border border-[#E1E1E1] py-2 rounded-md hover:bg-gray-50 transition-colors">
+            <button className="text-[12px] text-[#878787] font-semibold border border-[#A8A8A8] py-2 rounded-lg hover:bg-gray-50 transition-colors">
               View
             </button>
           </div>

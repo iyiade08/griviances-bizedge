@@ -3,8 +3,8 @@ import TimeoffRecord from "../Features/TimeoffFeatures/TimeoffRecord";
 
 const Timeoff = () => {
   return (
-    <div className="grid grid-cols-4 p-2 gap-4">
-      <TimeOffRequest className="col-span-3" />
+    <div className="p-2 flex gap-4">
+      <TimeOffRequest />
       <TimeoffRecord />
     </div>
   );

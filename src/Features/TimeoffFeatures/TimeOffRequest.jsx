@@ -33,17 +33,17 @@ const RequestOtherTimeoffs = () => {
   }, []);
 
   return (
-    <div className="relative inline-block" ref={dropdownRef}>
+    <div className=" pt-1 relative inline-block" ref={dropdownRef}>
       <div className="flex rounded-md overflow-hidden">
         <button
-          onClick={() => console.log("More Actions clicked")}
-          className="bg-[#2898A4] capitalize text-white font-semibold px-10 py-4 hover:bg-[#237884] transition-colors"
+          onClick={() => setIsOpen((prev) => !prev)}
+          className="bg-[#2898A4] text-white font-semibold px-6 py-2 border-r-2 border-white hover:bg-[#237884] transition-colors"
         >
           request other timeoffs
         </button>
         <button
           onClick={() => setIsOpen((prev) => !prev)}
-          className="bg-[#2898A4] text-white px-4 py-4 border-l border-l-white/20 hover:bg-[#237884] transition-colors"
+          className="bg-[#2898A4] text-white px-2 py-2 border-l-2 border-l-white hover:bg-[#237884] transition-colors"
         >
           <ChevronDown
             size={18}
@@ -78,17 +78,19 @@ const TimeOffRequest = ({ className }) => {
   const cardScrollRef = useRef(null);
   return (
     <div
-      className={`${className} flex flex-col  space-y-3 bg-[#fff] rounded-xl shadow-lg`}
+      className={`${className} flex flex-col border w-[695px] px-6 py-4 space-y-3 bg-[#fff] rounded-xl shadow-xl`}
     >
-      <div className="flex justify-between items-center">
-        <div className="flex flex-col items-start gap-2">
-          <p className="text-[#000] capitalize text-xl font-bold">timeoff</p>
+      <div className="flex justify-between items-start">
+        <div className="flex flex-col items-start gap-4">
+          <p className="text-[#000] text-[22px] capitalize font-bold">
+            timeoff
+          </p>
           <span className="flex gap-3 items-center">
             <button onClick={() => cardScrollRef.current?.scrollLeft()}>
-              <FaChevronLeft className="w-8 h-8 bg-[#EAF8FA] p-2 text-[#323232]" />
+              <FaChevronLeft className="w-8 h-8 bg-[#EAF8FA] p-2 text-[#323232] rounded-lg" />
             </button>
             <button onClick={() => cardScrollRef.current?.scrollRight()}>
-              <FaChevronRight className="w-8 h-8 bg-[#EAF8FA] p-2 text-[#323232]" />
+              <FaChevronRight className="w-8 h-8 bg-[#EAF8FA] p-2 text-[#323232] rounded-lg" />
             </button>
           </span>
         </div>

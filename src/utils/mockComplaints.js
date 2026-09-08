@@ -50,6 +50,8 @@ export const addComplaint = async (complaint) => {
   // do NOT send incident_date/frequency/respondent_id at all for "general" —
   // the doc says respondent_id on a general complaint is actively rejected
 
+  console.log("Submitting complaint payload:", payload);
+
   const token_header = { Authorization: `Bearer ${token}` };
 
   const res = await fetch(`${BASE_URL}/api/v1/app/complaints`, {
@@ -69,7 +71,6 @@ export const addComplaint = async (complaint) => {
 
   return res.json();
 };
-
 export const getComplaintsAgainstEmployee = async () => {
   return getComplaints("against_me");
 };

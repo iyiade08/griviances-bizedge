@@ -5,7 +5,7 @@ import Benefits from "../component/Benefits";
 
 const Homepage = () => {
   return (
-    <div className="flex flex-col min-h-screen space-y-3 genLayout mt-[150px]">
+    <div className="flex flex-col min-h-screen gap-4 p-2 genLayout mt-[120px]">
       <Welcome />
       <Activity />
       <Timeoff />

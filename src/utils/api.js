@@ -1,12 +1,9 @@
 const BASE_URL = "https://bizedge-grievances-api.onrender.com";
-let cachedToken = null;
 
 const getAccessToken = async () => {
-  if (cachedToken) return cachedToken;
-
   const res = await fetch(`${BASE_URL}/api/v1/auth/token/`, {
     method: "POST",
-    headers: { "content-Type": "application/json" },
+    headers: { "Content-Type": "application/json" },
     body: JSON.stringify({ username: "bob", password: "demo-password-1" }),
   });
   if (!res.ok) {
@@ -14,8 +11,7 @@ const getAccessToken = async () => {
   }
 
   const data = await res.json();
-  cachedToken = data.access;
-  return cachedToken;
+  return data.access;
 };
 
 export { BASE_URL, getAccessToken };
@@ -34,9 +30,9 @@ export const getEmployees = async (search = "") => {
     throw new Error("Error getting employee");
   }
   const json = await res.json();
+  console.log("Employee search results:", json.data);
   return json.data;
 };
-
 export const getCurrentUser = async () => {
   const token = await getAccessToken();
   const res = await fetch(`${BASE_URL}/api/v1/auth/me/`, {

@@ -25,16 +25,16 @@ const MoreActionsDropdown = () => {
 
   return (
     <div className="relative inline-block" ref={dropdownRef}>
-      <div className="flex rounded-md overflow-hidden">
+      <div className="flex rounded-lg overflow-hidden">
         <button
-          onClick={() => console.log("More Actions clicked")}
-          className="bg-[#2898A4] text-white font-semibold px-10 py-4 hover:bg-[#237884] transition-colors"
+          onClick={() => setIsOpen((prev) => !prev)}
+          className="bg-[#2898A4] text-white font-semibold px-6 py-2 border-r-2 border-white hover:bg-[#237884] transition-colors"
         >
           More Actions
         </button>
         <button
           onClick={() => setIsOpen((prev) => !prev)}
-          className="bg-[#2898A4] text-white px-4 py-4 border-l border-l-white/20 hover:bg-[#237884] transition-colors"
+          className="bg-[#2898A4] text-white px-2 py-2 border-l-2 border-l-white hover:bg-[#237884] transition-colors"
         >
           <ChevronDown
             size={18}
