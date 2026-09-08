@@ -43,7 +43,9 @@ const Activities = ({ className }) => {
             key={activityTab.id}
             className="bg-[#fff] flex shadow-lg rounded-lg border p-4 z-10 w-full justify-between"
           >
-            <p className="text-[#545454] text-base">{activityTab.name}</p>
+            <p className="text-[#545454] text-sm leading-relaxed">
+              {activityTab.name}
+            </p>
             <button>
               <span className="text-[10px] text-[#4069D0]">
                 {activityTab.status}

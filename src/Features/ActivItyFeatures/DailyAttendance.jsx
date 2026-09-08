@@ -43,7 +43,7 @@ const DailyAttendance = () => {
           </div>
 
           {/* clock in time pill */}
-          <div className="flex items-center justify-center gap-1 self-center  border-y border-[#849EE1] bg-white px-4 py-2">
+          <div className="flex items-center justify-center gap-1 self-center  border-y border-[#2898A4] bg-white px-4 py-2">
             <p className="text-xs text-[#878787]">Clock in time</p>
             <span className="text-xs font-medium text-[#545454]">00:00</span>
           </div>
@@ -60,7 +60,7 @@ const DailyAttendance = () => {
               className={
                 activeTab === "status"
                   ? "rounded-full bg-[#FAFAFA] px-4 py-1 text-sm font-medium text-[#2898A4]"
-                  : "text-sm text-[#545454]"
+                  : "text-sm text-[#545454] px-4 py-1 font-medium"
               }
             >
               Status
@@ -71,7 +71,7 @@ const DailyAttendance = () => {
               className={
                 activeTab === "present"
                   ? "rounded-full bg-[#FAFAFA] px-4 py-1 text-sm font-medium text-[#2898A4]"
-                  : "text-sm text-[#545454]"
+                  : "text-sm text-[#545454] px-4 py-1 font-medium"
               }
             >
               Present

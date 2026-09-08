@@ -45,7 +45,7 @@ const MyTeam = () => {
               </p>
             </span>
           </span>
-          <button className="bg-[#D6F2F5] text-[#545454] mr-6 px-4 my-3 rounded-xl font-semibold">
+          <button className="bg-[#D6F2F5] text-[#545454] mr-6 px-4 my-3 rounded-lg font-semibold">
             contact
           </button>
         </div>

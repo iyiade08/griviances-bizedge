@@ -53,7 +53,7 @@ const RequestOtherTimeoffs = () => {
       </div>
 
       {isOpen && (
-        <div className="absolute right-0 mt-2 w-56 bg-white rounded-xl shadow-lg border border-gray-100 overflow-hidden z-50">
+        <div className="absolute right-0 mt-2 w-56 bg-white rounded-xl shadow-lg border border-gray-100 overflow-hidden z-20">
           {menuItems.map((item, index) => (
             <button
               key={item.label}
