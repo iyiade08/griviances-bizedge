@@ -28,7 +28,7 @@ const MyTeam = () => {
       {founders.map((founder) => (
         <div
           key={founder.id}
-          className="bg-[#E1E1E1]/50 py-2 flex mb-3 justify-between rounded-full mx-2 shadow-lg"
+          className="bg-[#E1E1E1]/50 py-2 flex mb-3 justify-between rounded-lg pl-3 mx-2 shadow-lg"
         >
           <span className="flex gap-2 items-center">
             <img

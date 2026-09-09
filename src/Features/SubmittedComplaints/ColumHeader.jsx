@@ -13,7 +13,7 @@ const ColumnHeader = ({
         type="checkbox"
         checked={checked}
         onChange={onCheck}
-        className="w-4 h-4 rounded border-gray-300 cursor-pointer"
+        className="w-4 h-4 rounded accent-[#2898A4] border-gray-300 cursor-pointer"
       />
       <span className="text-sm text-gray-800">{label}</span>
       <button onClick={onSortClick}>

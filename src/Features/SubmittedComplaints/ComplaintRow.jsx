@@ -24,14 +24,16 @@ const ComplaintRow = ({
 
   return (
     <div className="flex items-center border-b p-2">
-      <div className="w-[16%] flex items-center gap-2">
+      <div className="w-[13%] flex items-center gap-2">
         <input
           type="checkbox"
           checked={checked}
           onChange={onCheck}
-          className="w-4 h-4 rounded border-gray-300 cursor-pointer"
+          className="w-4 h-4 rounded accent-[#2898A4] border-gray-300 cursor-pointer"
         />
-        <span className="text-sm text-gray-700">{item.dateReported}</span>
+        <span className="text-sm border-border-500 text-gray-700">
+          {item.dateReported}
+        </span>
       </div>
       <p className="w-[13%] text-sm text-gray-700">{item.complaintType}</p>
       <p className="w-[13%] text-sm text-gray-700">

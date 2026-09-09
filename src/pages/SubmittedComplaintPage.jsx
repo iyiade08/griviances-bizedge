@@ -1,5 +1,4 @@
 import { useState, useEffect } from "react";
-import { useNavigate } from "react-router-dom";
 import { FaSearch, FaChevronDown } from "react-icons/fa";
 import Pagination from "../Features/SubmittedComplaints/Pagination";
 import ColumnHeader from "../Features/SubmittedComplaints/ColumHeader";
@@ -7,15 +6,82 @@ import ComplaintRow from "../Features/SubmittedComplaints/ComplaintRow";
 import { getComplaints, deleteComplaint } from "../utils/mockComplaints";
 import Spinner from "../component/Spinner";
 import logo from "../assets/Navbaricon/bizedge-logo.png";
+import SubmittedComplaintAgainstYou from "../pages/SubmittedComplaintAgainstYou";
+import { useNavigate } from "react-router-dom";
 
 const SubmittedComplaint = () => {
+  const statuses = [
+    {
+      label: "pending",
+      onClick: () => console.log("clicked"),
+    },
+    {
+      label: "open",
+      onClick: () => console.log("clicked"),
+    },
+    {
+      label: "close",
+      onClick: () => console.log("clicked"),
+    },
+  ];
+  const stages = [
+    {
+      label: "investigation",
+      onclick: () => console.log("clicked"),
+    },
+    {
+      label: "resolution",
+      onclick: () => console.log("clicked"),
+    },
+  ];
+  const selectedComplaintTypes = [
+    {
+      label: "sexual Assualt",
+      onClick: () => console.log("clicked"),
+    },
+    {
+      label: "theft",
+      onClick: () => console.log("clicked"),
+    },
+    {
+      label: "hostile work environment",
+      onClick: () => console.log("clicked"),
+    },
+    {
+      label: "violation of health",
+      onClick: () => console.log("clicked"),
+    },
+    {
+      label: "discrimination",
+      onClick: () => console.log("clicked"),
+    },
+    {
+      label: "intoxication",
+      onClick: () => console.log("clicked"),
+    },
+    {
+      label: "insurbordination",
+      onClick: () => console.log("clicked"),
+    },
+    {
+      label: "falsification of document",
+      onClick: () => console.log("clicked"),
+    },
+    {
+      label: "others",
+      onClick: () => console.log("clicked"),
+    },
+  ];
   const navigate = useNavigate();
-  const [checked, setChecked] = useState(false);
   const [sortDirection, setSortDirection] = useState("desc");
   const [selectedIds, setSelectedIds] = useState([]);
   const [complaints, setComplaints] = useState([]);
   const [openMenuId, setOpenMenuId] = useState(null);
   const [loading, setLoading] = useState(false);
+  const [activeTab, setActiveTab] = useState("reportedByYou");
+  const [isOpen, setIsOpen] = useState(false);
+  const [stageOpen, setStageOpen] = useState(false);
+  const [selectedComplaintType, setSelectedComplaintType] = useState(false);
 
   useEffect(() => {
     const fetchComplaints = async () => {
@@ -38,10 +104,22 @@ const SubmittedComplaint = () => {
     );
   };
 
+  const allSelected =
+    complaints.length > 0 && selectedIds.length === complaints.length;
+
+  const toggleSelectAll = () => {
+    if (allSelected) {
+      setSelectedIds([]);
+    } else {
+      setSelectedIds(complaints.map((item) => item.id));
+    }
+  };
+
   const handleDelete = async (id) => {
     try {
       const updated = await deleteComplaint(id);
       setComplaints(updated);
+      setSelectedIds((prev) => prev.filter((i) => i !== id));
     } catch (error) {
       console.error(error);
       alert("Deleting complaints isn't available yet.");
@@ -51,7 +129,7 @@ const SubmittedComplaint = () => {
   };
 
   return (
-    <div className="relative mt-10 flex flex-col space-y-4 genLayout min-h-screen p-8 md:p-16">
+    <div className="relative mt-10 flex flex-col space-y-4  min-h-screen p-8 md:p-16">
       {/* watermark */}
       <div className="absolute inset-0 overflow-hidden pointer-events-none">
         <img
@@ -60,32 +138,52 @@ const SubmittedComplaint = () => {
           className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[500px] opacity-[0.05] select-none z-0"
         />
       </div>
-
-      <div className="relative z-10 flex flex-col space-y-4 w-full max-w-[1102px] mx-auto p-10">
-        <div className="flex justify-between p-2">
-          <p className="text-[#000000] text-2xl font-bold capitalize text-center">
+      <div className="relative w-[1102px] z-10 flex flex-col space-y-2 mx-auto">
+        <div className="flex justify-between items-center mt-10 px-2">
+          <p className="text-[#000000] text-[24px] font-bold capitalize text-center">
             complaints
           </p>
+          <button type="button" onClick={() => navigate("/complaint")}>
+            <p className="text-[#fff] py-2 px-6 rounded-lg bg-[#2898A4] capitalize text-center">
+              file a complaint
+            </p>
+          </button>
         </div>
 
         <div className="flex flex-col p-2">
-          <div className="w-[20vw] flex items-center justify-between px-4 h-12 mb-5 rounded-full bg-[#E1E1E1]">
-            <button type="button" className="bg-[#fff] px-6 py-2 rounded-full">
+          <div className="w-[15vw] flex items-center justify-between px-1 h-12 mb-5 rounded-full bg-[#E1E1E1]">
+            <button
+              onClick={() => setActiveTab("reportedByYou")}
+              type="button"
+              className={
+                activeTab === "reportedByYou"
+                  ? "bg-[#fff] px-2 py-2 capitalize rounded-full"
+                  : "text-base px-2 py-2 capitalize"
+              }
+            >
               <p className="text-base capitalize">reported by you</p>
             </button>
 
             <button
               type="button"
-              onClick={() => navigate("/submittedcomplaint/against-you")}
-              className="px-6 py-2"
+              onClick={() => setActiveTab("againstYou")}
+              className="pr-1"
             >
-              <p className="text-base capitalize">against you</p>
+              <p
+                className={
+                  activeTab === "againstYou"
+                    ? "bg-[#fff] px-2 py-2 capitalize rounded-full"
+                    : "text-base px-2 py-2 capitalize"
+                }
+              >
+                against you
+              </p>
             </button>
           </div>
 
           <div className="flex justify-between items-center mb-6">
-            <div className="flex gap-10">
-              <div className="flex items-center bg-[#E1E1E1]/50 border rounded-lg  ">
+            <div className="flex justify-between w-[71%]">
+              <div className="flex  items-center bg-[#E1E1E1]/50 border rounded-lg  ">
                 <span className="px-3 flex items-center">
                   <button type="button">
                     <FaSearch className="text-[#000]/50 text-lg rounded-l-lg" />
@@ -93,45 +191,138 @@ const SubmittedComplaint = () => {
                 </span>
                 <input
                   type="text"
-                  className="w-[15vw] h-10 bg-transparent outline-none pr-3 placeholder:text-md placeholder:text-[#000]/50 rounded-r-lg"
+                  className="w-[15vw] h-10 bg-transparent outline-none pr-3 placeholder:text-md placeholder:text-[#000]/50 placeholder:capitalize rounded-r-lg"
                   placeholder="search complaint"
                 />
               </div>
-              <div className="flex items-center bg-[#E1E1E1]/50 px-4 rounded-lg gap-3 border ">
-                <p className="text-[#000]/50 text-base">complaint type</p>
-                <button type="button">
-                  <FaChevronDown className="w-4 h-4 text-[#000]/50" />
+              <div className="flex relative items-center bg-[#E1E1E1]/50 px-5 rounded-lg gap-3 border ">
+                <p className="text-[#000]/50 capitalize leading-rela text-base">
+                  complaint type
+                </p>
+                <button
+                  onClick={() => setSelectedComplaintType((prev) => !prev)}
+                  type="button"
+                >
+                  <FaChevronDown
+                    className={`transition-transform text-[#000]/50 duration-200 ${selectedComplaintType ? "rotate-180" : ""}`}
+                  />
                 </button>
+                {selectedComplaintType && (
+                  <div className="absolute right-0 top-full mt-2 w-56 bg-white rounded-xl shadow-lg border border-gray-100 overflow-hidden z-10">
+                    {selectedComplaintTypes.map((selectedComplaint, index) => (
+                      <button
+                        onClick={() => {
+                          selectedComplaint.onClick();
+                          setSelectedComplaintType(false);
+                        }}
+                        className={`w-full px-4 capitalize text-left p-4 text-gray-700 hoverLbg-gray-50 transition-colors ${
+                          index !== selectedComplaintTypes.length - 1
+                            ? "border-b border-gray-100"
+                            : ""
+                        }`}
+                      >
+                        {selectedComplaint.label}
+                      </button>
+                    ))}
+                  </div>
+                )}
               </div>
-              <div className="flex items-center bg-[#E1E1E1]/50 px-4 rounded-lg gap-4">
-                <p className="text-[#000]/50 text-base">status</p>
-                <button type="button">
-                  <FaChevronDown className="w-4 h-4 text-[#000]/50" />
+              {/* status modal */}
+              <div className="flex relative items-center bg-[#E1E1E1]/50 px-5 border rounded-lg gap-4">
+                <p className="text-[#000]/50 capitalize leading-relaxed text-base">
+                  status
+                </p>
+                <button
+                  onClick={() => setIsOpen((prev) => !prev)}
+                  type="button"
+                >
+                  <FaChevronDown
+                    className={`transition-transform text-[#000]/50 duration-200 ${isOpen ? "rotate-180" : ""}`}
+                  />
                 </button>
+                {isOpen && (
+                  <div className="absolute right-0 top-full mt-2 w-56 capitalize bg-white rounded-xl shadow-lg border border-gray-100 overflow-hidden z-10">
+                    {statuses.map((item, index) => (
+                      <button
+                        key={item.label}
+                        onClick={() => {
+                          item.onClick();
+                          setIsOpen(false);
+                        }}
+                        className={`w-full px-4 py-3 capitalize text-left p-4 text-gray-700 hover:bg-gray-50 transition-colors ${
+                          index !== statuses.length - 1
+                            ? "border-b border-gray-100"
+                            : ""
+                        }`}
+                      >
+                        {item.label}
+                      </button>
+                    ))}
+                  </div>
+                )}
               </div>
-              <div className="flex items-center bg-[#E1E1E1]/50 px-4 rounded-lg gap-4">
-                <p className="text-[#000]/50 text-base">stage</p>
-                <button type="button">
-                  <FaChevronDown className="w-4 h-4 text-[#000]/50" />
+              {/* stage modal */}
+              <div className="flex relative items-center bg-[#E1E1E1]/50 px-5 border rounded-lg gap-4">
+                <p className="text-[#000]/50 capitalize leading-relaxed text-base">
+                  stage
+                </p>
+                <button
+                  onClick={() => setStageOpen((prev) => !prev)}
+                  type="button"
+                >
+                  <FaChevronDown
+                    className={`transition-transform text-[#000]/50 duration-200 ${stageOpen ? "rotate-180" : ""}`}
+                  />
                 </button>
+                {stageOpen && (
+                  <div className="absolute right-0 left-0 top-full mt-2 w-56 capitalize bg-white rounded-xl shadow-lg border border-gray-100 overflow-hidden z-10">
+                    {stages.map((stage, index) => (
+                      <button
+                        key={stage.label}
+                        onClick={() => {
+                          stage.onclick();
+                          setStageOpen(false);
+                        }}
+                        className={`w-full px-4 py-3 capitalize text-left p-4 text-gray-700 hover:bg-gray-50 transition-colors ${
+                          index !== stages.length - 1
+                            ? "border-b border-gray-100"
+                            : ""
+                        }`}
+                      >
+                        {stage.label}
+                      </button>
+                    ))}
+                  </div>
+                )}
               </div>
             </div>
 
-            <Pagination
-              start={complaints.length === 0 ? 0 : 1}
-              end={complaints.length}
-              total={complaints.length}
-              onPrev={() => {}}
-              onNext={() => {}}
-            />
+            {activeTab === "reportedByYou" ? (
+              <Pagination
+                start={complaints.length === 0 ? 0 : 1}
+                end={complaints.length}
+                total={complaints.length}
+                onPrev={() => {}}
+                onNext={() => {}}
+              />
+            ) : (
+              <Pagination
+                start={complaints.length === 0 ? 0 : 1}
+                end={complaints.length}
+                total={complaints.length}
+                onPrev={() => {}}
+                onNext={() => {}}
+              />
+            )}
           </div>
 
-          <div className="flex items-center bg-[#E1E1E1]/50 shadow-lg border mb-2 p-2 ">
-            <div className="w-[16%] flex items-center gap-2 ">
+          {/* header row — widths now mirror ComplaintRow exactly */}
+          <div className="flex items-center bg-[#E1E1E1]/50 w-full shadow-lg border mb-2 p-2">
+            <div className="w-[13%] flex items-center gap-2">
               <ColumnHeader
                 label="Date Reported"
-                checked={checked}
-                onCheck={() => setChecked((c) => !c)}
+                checked={allSelected}
+                onCheck={toggleSelectAll}
                 sortDirection={sortDirection}
                 onSortClick={() =>
                   setSortDirection((d) => (d === "asc" ? "desc" : "asc"))
@@ -158,7 +349,7 @@ const SubmittedComplaint = () => {
               <p className="text-center text-[#878787] py-8">
                 No complaints filed yet.
               </p>
-            ) : (
+            ) : activeTab === "reportedByYou" ? (
               complaints.map((item) => (
                 <ComplaintRow
                   key={item.id}
@@ -172,6 +363,8 @@ const SubmittedComplaint = () => {
                   onDelete={() => handleDelete(item.id)}
                 />
               ))
+            ) : (
+              <SubmittedComplaintAgainstYou />
             )}
           </div>
         </div>

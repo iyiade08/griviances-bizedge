@@ -37,7 +37,7 @@ const RequestOtherTimeoffs = () => {
       <div className="flex rounded-md overflow-hidden">
         <button
           onClick={() => setIsOpen((prev) => !prev)}
-          className="bg-[#2898A4] text-white font-semibold px-6 py-2 border-r-2 border-white hover:bg-[#237884] transition-colors"
+          className="bg-[#2898A4] text-white capitalize font-semibold px-6 py-2 border-r-2 border-white hover:bg-[#237884] transition-colors"
         >
           request other timeoffs
         </button>

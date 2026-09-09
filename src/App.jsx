@@ -11,7 +11,7 @@ import Homepage from "./pages/Homepage";
 import ComplaintsPage from "./pages/ComplaintsPage";
 import NotFoundPage from "./pages/NotFoundPage";
 import SubmittedComplaint from "./pages/SubmittedComplaintPage";
-import SubmittedComplaintAgainstYou from "./pages/SubmittedComplaintAgainstYou";
+
 import HrPage from "./pages/HrPage";
 import HrComplaintPage from "./Features/Hr/HrComplaintPage";
 
@@ -31,10 +31,7 @@ const router = createBrowserRouter(
     <Route path="/" element={<MainLayout />}>
       <Route index element={<RoleBasedHome />} />
       <Route path="/complaint" element={<ComplaintsPage />} />
-      <Route
-        path="/submittedcomplaint/against-you"
-        element={<SubmittedComplaintAgainstYou />}
-      />
+
       <Route path="/submittedcomplaint" element={<SubmittedComplaint />} />
       <Route path="/hrpage" element={<HrPage />} />
       <Route path="/hrcomplaint" element={<HrComplaintPage />} />

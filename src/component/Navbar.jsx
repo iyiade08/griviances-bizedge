@@ -58,8 +58,8 @@ const Navbar = () => {
   const navbarLinks = user?.is_hr ? HrLinks : employeeLinks;
   const linkClass = ({ isActive }) =>
     isActive
-      ? "font-normal font-semibold text-xl capitalize bg-[#EAF8FA] text-[#2898A4] border-b-2 border-b-[#2898A4] p-3 rounded-t-xl"
-      : "text-[#878787] font-normal font-semibold text-xl capitalize p-[10px]";
+      ? "font-normal font-semibold text-[16px] capitalize bg-[#EAF8FA] text-[#2898A4] border-b-2 border-b-[#2898A4] pb-1 px-3 rounded-t-xl"
+      : "text-[#878787] font-normal font-semibold text-[16px] capitalize p-[10px]";
 
   return (
     <nav className=" flex flex-col fixed top-0 left-0 right-0 z-50 gap-4 max-w-[1350px] mx-auto bg-[#fff]">

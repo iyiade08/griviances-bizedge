@@ -144,7 +144,7 @@ const Celebration = () => {
               <div
                 key={`${birthday.name}-${birthday.date}-${index}`}
                 ref={index === 0 ? firstItemRef : null}
-                className="bg-[#EBEFFA] flex p-4 justify-between border mx-2 rounded-3xl items-center"
+                className="bg-[#EBEFFA] flex p-4 justify-between border mx-2 rounded-lg items-center"
               >
                 <div className="flex items-center gap-4">
                   <img
