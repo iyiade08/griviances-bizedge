@@ -31,18 +31,28 @@ const ComplaintRow = ({
           onChange={onCheck}
           className="w-4 h-4 rounded accent-[#2898A4] border-gray-300 cursor-pointer"
         />
-        <span className="text-sm border-border-500 text-gray-700">
+        <span className="text-sm font-black-sans border-border-500 text-gray-700">
           {item.dateReported}
         </span>
       </div>
-      <p className="w-[13%] text-sm text-gray-700">{item.complaintType}</p>
-      <p className="w-[13%] text-sm text-gray-700">
+      <p className="w-[13%] font-black-sans text-sm text-gray-700">
+        {item.complaintType}
+      </p>
+      <p className="w-[13%] font-black-sans text-sm text-gray-700">
         {item.filedAgainst || "N/A"}
       </p>
-      <p className="w-[13%] text-sm text-gray-700">{item.witness || "N/A"}</p>
-      <p className="w-[13%] text-sm text-gray-700 capitalize">{item.status}</p>
-      <p className="w-[13%] text-sm text-gray-700">{item.stage || "N/A"}</p>
-      <p className="w-[13%] text-sm text-gray-700">{item.decision || "N/A"}</p>
+      <p className="w-[13%] text-sm font-black-sans text-gray-700">
+        {item.witness || "N/A"}
+      </p>
+      <p className="w-[13%] text-sm font-black-sans text-gray-700 capitalize">
+        {item.status}
+      </p>
+      <p className="w-[13%] text-sm font-black-sans text-gray-700">
+        {item.stage || "N/A"}
+      </p>
+      <p className="w-[13%] text-sm font-black-sans text-gray-700">
+        {item.decision || "N/A"}
+      </p>
       <div className="w-[6%] flex justify-end relative" ref={menuRef}>
         <button type="button" onClick={onMenuClick}>
           <FaEllipsisV size={14} className="text-gray-500" />

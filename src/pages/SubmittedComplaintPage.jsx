@@ -140,11 +140,11 @@ const SubmittedComplaint = () => {
       </div>
       <div className="relative w-[1102px] z-10 flex flex-col space-y-2 mx-auto">
         <div className="flex justify-between items-center mt-10 px-2">
-          <p className="text-[#000000] text-[24px] font-bold capitalize text-center">
+          <p className="text-[#000000] text-[24px] font-black-sans font-semibold capitalize text-center">
             complaints
           </p>
           <button type="button" onClick={() => navigate("/complaint")}>
-            <p className="text-[#fff] py-2 px-6 rounded-lg bg-[#2898A4] capitalize text-center">
+            <p className="text-[#fff] py-2 px-6 font-black-sans rounded-lg bg-[#2898A4] capitalize text-center">
               file a complaint
             </p>
           </button>
@@ -161,7 +161,9 @@ const SubmittedComplaint = () => {
                   : "text-base px-2 py-2 capitalize"
               }
             >
-              <p className="text-base capitalize">reported by you</p>
+              <p className="text-md font-black-sans capitalize">
+                reported by you
+              </p>
             </button>
 
             <button
@@ -172,8 +174,8 @@ const SubmittedComplaint = () => {
               <p
                 className={
                   activeTab === "againstYou"
-                    ? "bg-[#fff] px-2 py-2 capitalize rounded-full"
-                    : "text-base px-2 py-2 capitalize"
+                    ? "bg-[#fff] px-2 py-2 capitalize font-black-sans leading-relaxed rounded-full"
+                    : "text-md px-2 py-2 capitalize font-black-sans leading-relaxed"
                 }
               >
                 against you
@@ -196,7 +198,7 @@ const SubmittedComplaint = () => {
                 />
               </div>
               <div className="flex relative items-center bg-[#E1E1E1]/50 px-5 rounded-lg gap-3 border ">
-                <p className="text-[#000]/50 capitalize leading-rela text-base">
+                <p className="text-[#000]/50 font-black-sans capitalize font-black-sans leading-rela text-base">
                   complaint type
                 </p>
                 <button
@@ -215,7 +217,7 @@ const SubmittedComplaint = () => {
                           selectedComplaint.onClick();
                           setSelectedComplaintType(false);
                         }}
-                        className={`w-full px-4 capitalize text-left p-4 text-gray-700 hoverLbg-gray-50 transition-colors ${
+                        className={`w-full px-4 capitalize text-left p-4 font-black-sans text-gray-700 hoverLbg-gray-50 transition-colors ${
                           index !== selectedComplaintTypes.length - 1
                             ? "border-b border-gray-100"
                             : ""
@@ -229,7 +231,7 @@ const SubmittedComplaint = () => {
               </div>
               {/* status modal */}
               <div className="flex relative items-center bg-[#E1E1E1]/50 px-5 border rounded-lg gap-4">
-                <p className="text-[#000]/50 capitalize leading-relaxed text-base">
+                <p className="text-[#000]/50 font-black-sans capitalize leading-relaxed text-base">
                   status
                 </p>
                 <button
@@ -249,7 +251,7 @@ const SubmittedComplaint = () => {
                           item.onClick();
                           setIsOpen(false);
                         }}
-                        className={`w-full px-4 py-3 capitalize text-left p-4 text-gray-700 hover:bg-gray-50 transition-colors ${
+                        className={`w-full px-4 py-3 font-black-sans capitalize text-left p-4 text-gray-700 hover:bg-gray-50 transition-colors ${
                           index !== statuses.length - 1
                             ? "border-b border-gray-100"
                             : ""
@@ -263,7 +265,7 @@ const SubmittedComplaint = () => {
               </div>
               {/* stage modal */}
               <div className="flex relative items-center bg-[#E1E1E1]/50 px-5 border rounded-lg gap-4">
-                <p className="text-[#000]/50 capitalize leading-relaxed text-base">
+                <p className="text-[#000]/50 font-black-sans capitalize leading-relaxed text-base">
                   stage
                 </p>
                 <button
@@ -283,7 +285,7 @@ const SubmittedComplaint = () => {
                           stage.onclick();
                           setStageOpen(false);
                         }}
-                        className={`w-full px-4 py-3 capitalize text-left p-4 text-gray-700 hover:bg-gray-50 transition-colors ${
+                        className={`w-full px-4 py-3 capitalize text-left p-4 font-black-sans text-gray-700 hover:bg-gray-50 transition-colors ${
                           index !== stages.length - 1
                             ? "border-b border-gray-100"
                             : ""
@@ -329,16 +331,24 @@ const SubmittedComplaint = () => {
                 }
               />
             </div>
-            <p className="w-[13%] text-md capitalize text-[#000]">
+            <p className="w-[13%] font-black-sans text-md capitalize text-[#000]">
               Complaint Type
             </p>
-            <p className="w-[13%] text-md capitalize text-[#000]">
+            <p className="w-[13%] font-black-sans text-md capitalize text-[#000]">
               filed against
             </p>
-            <p className="w-[13%] text-md capitalize text-[#000]">witness</p>
-            <p className="w-[13%] text-md capitalize text-[#000]">status</p>
-            <p className="w-[13%] text-md capitalize text-[#000]">stage</p>
-            <p className="w-[13%] text-md capitalize text-[#000]">decision</p>
+            <p className="w-[13%] text-md font-black-sans capitalize text-[#000]">
+              witness
+            </p>
+            <p className="w-[13%] text-md font-black-sans capitalize text-[#000]">
+              status
+            </p>
+            <p className="w-[13%] text-md font-black-sans capitalize text-[#000]">
+              stage
+            </p>
+            <p className="w-[13%] text-md font-black-sans capitalize text-[#000]">
+              decision
+            </p>
             <div className="w-[6%]" />
           </div>
 
@@ -346,7 +356,7 @@ const SubmittedComplaint = () => {
             {loading ? (
               <Spinner loading={loading} size={50} />
             ) : complaints.length === 0 ? (
-              <p className="text-center text-[#878787] py-8">
+              <p className="text-center font-black-sans text-[#878787] py-8">
                 No complaints filed yet.
               </p>
             ) : activeTab === "reportedByYou" ? (
