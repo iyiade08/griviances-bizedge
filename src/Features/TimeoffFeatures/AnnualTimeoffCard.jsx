@@ -118,7 +118,7 @@ const AnnualTimeoffCard = forwardRef((props, ref) => {
                 <span className="text-xs text-gray-400 -mt-1">Days</span>
               </div>
             </div>
-            <p className="text-xs text-gray-400 -mt-2">Paid Timeoff</p>
+            <p className="text-xs text-gray-400 font-sans mt-2">Paid Timeoff</p>
 
             <button
               className="w-full font-medium py-2.5 rounded-lg transition-colors"
@@ -129,7 +129,7 @@ const AnnualTimeoffCard = forwardRef((props, ref) => {
             >
               Request Timeoff
             </button>
-            <button className="text-gray-500 text-sm hover:text-gray-700 transition-colors">
+            <button className="text-gray-500 font-sans text-sm hover:text-gray-700 transition-colors">
               View Policy Details
             </button>
           </div>

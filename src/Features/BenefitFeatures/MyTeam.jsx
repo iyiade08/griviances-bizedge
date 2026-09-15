@@ -37,15 +37,15 @@ const MyTeam = () => {
               className="w-[36px] h-[36px] rounded-full object-cover"
             />
             <span className="flex items-start flex-col">
-              <p className="text-[#171717]  capitalize text-[14px]  font-semibold">
+              <p className="text-[#171717]  font-sans capitalize text-[14px]  font-semibold">
                 {founder.name}
               </p>
-              <p className="text-[#171717] text-[12px]  capitalize">
+              <p className="text-[#171717] font-sans text-[12px]  capitalize">
                 {founder.role}
               </p>
             </span>
           </span>
-          <button className="bg-[#D6F2F5] text-[#545454] mr-6 px-4 my-3 rounded-lg font-semibold">
+          <button className="bg-[#D6F2F5] font-sans text-[#545454] mr-6 px-4 my-3 rounded-lg font-semibold">
             contact
           </button>
         </div>

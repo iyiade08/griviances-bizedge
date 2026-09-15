@@ -33,7 +33,9 @@ const BenefitCard = ({ className }) => {
     <div
       className={`flex flex-col bg-[#fff] border w-[703px] shadow-xl justify-center rounded-xl p-6 space-y-3 ${className}`}
     >
-      <p className="text-[#000] capitalize font-bold text-[22px]">benefits</p>
+      <p className="text-[#000] capitalize font-sans font-bold text-[22px]">
+        benefits
+      </p>
 
       <div className="grid grid-cols-2  gap-2">
         {benefitCards.map((benefitCard) => (
@@ -52,13 +54,13 @@ const BenefitCard = ({ className }) => {
                 />
               </div>
               <div className="flex flex-col justify-center gap-0.5 ">
-                <p className="font-bold capitalize text-[15px] text-[#545454]">
+                <p className="font-bold font-sans capitalize text-[15px] text-[#545454]">
                   {benefitCard.name}
                 </p>
-                <p className="text-[12px] capitalize text-[#878787]">
+                <p className="text-[12px] font-sans capitalize text-[#878787]">
                   {benefitCard.company}
                 </p>
-                <p className="text-[#878787] text-[12px]">
+                <p className="text-[#878787] font-sans text-[12px]">
                   {benefitCard.dependents}
                 </p>
               </div>
@@ -77,7 +79,7 @@ const BenefitCard = ({ className }) => {
               </p>
             </button>
 
-            <button className="text-[12px] text-[#878787] font-semibold border border-[#A8A8A8] py-2 rounded-lg hover:bg-gray-50 transition-colors">
+            <button className="text-[12px] font-sans text-[#878787] font-semibold border border-[#A8A8A8] py-2 rounded-lg hover:bg-gray-50 transition-colors">
               View
             </button>
           </div>

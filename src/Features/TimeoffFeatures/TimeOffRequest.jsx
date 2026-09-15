@@ -34,16 +34,16 @@ const RequestOtherTimeoffs = () => {
 
   return (
     <div className=" pt-1 relative inline-block" ref={dropdownRef}>
-      <div className="flex rounded-md overflow-hidden">
+      <div className="flex rounded-lg overflow-hidden">
         <button
           onClick={() => setIsOpen((prev) => !prev)}
-          className="bg-[#2898A4] text-white capitalize font-semibold px-6 py-2 border-r-2 border-white hover:bg-[#237884] transition-colors"
+          className="bg-[#4069D0] text-white capitalize font-semibold px-6 py-2 border-r-2 border-white hover:bg-[#4069D0] transition-colors"
         >
           request other timeoffs
         </button>
         <button
           onClick={() => setIsOpen((prev) => !prev)}
-          className="bg-[#2898A4] text-white px-2 py-2 border-l-2 border-l-white hover:bg-[#237884] transition-colors"
+          className="bg-[#4069D0] text-white px-2 py-2 border-l-2 border-l-white hover:bg-[#4069D0] transition-colors"
         >
           <ChevronDown
             size={18}
@@ -82,12 +82,12 @@ const TimeOffRequest = ({ className }) => {
     >
       <div className="flex justify-between items-start">
         <div className="flex flex-col items-start gap-4">
-          <p className="text-[#000] text-[22px] capitalize font-bold">
+          <p className="text-[#000] font-sans text-[22px] capitalize font-bold">
             timeoff
           </p>
           <span className="flex gap-3 items-center">
             <button onClick={() => cardScrollRef.current?.scrollLeft()}>
-              <FaChevronLeft className="w-8 h-8 bg-[#EAF8FA] p-2 text-[#323232] rounded-lg" />
+              <FaChevronLeft className="w-8 h-8 bg-[#EAF8FA] font-sans p-2 text-[#323232] rounded-lg" />
             </button>
             <button onClick={() => cardScrollRef.current?.scrollRight()}>
               <FaChevronRight className="w-8 h-8 bg-[#EAF8FA] p-2 text-[#323232] rounded-lg" />

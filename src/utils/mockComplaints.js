@@ -1,23 +1,30 @@
-import { getAccessToken, BASE_URL } from "./api";
+import { getAccessToken, BASE_URL, USE_MOCK_DATA } from "./api";
+import { mockComplaints, mockDelay } from "./mockData";
+
+let nextMockId = 106; // for new complaints added during mock mode
 
 export const getComplaints = async (view = "reported_by_me") => {
+  if (USE_MOCK_DATA) {
+    const filtered =
+      view === "against_me"
+        ? mockComplaints.filter((c) => c.respondent_id === 1)
+        : mockComplaints.filter((c) => c.reporter_id === 1);
+    return mockDelay(filtered);
+  }
+
   const token = await getAccessToken();
   const res = await fetch(`${BASE_URL}/api/v1/app/complaints?view=${view}`, {
-    headers: {
-      Authorization: `Bearer ${token}`,
-    },
+    headers: { Authorization: `Bearer ${token}` },
   });
   if (!res.ok) {
     throw new Error("Failed to fetch complaints");
   }
   const json = await res.json();
-  console.log("getComplaints response shape:", json); // remove once confirmed
+  console.log("getComplaints response shape:", json);
   return json.data ?? json.results ?? json;
 };
 
 export const addComplaint = async (complaint) => {
-  const token = await getAccessToken();
-
   const visibilityMap = {
     hr: "hr",
     "line manager": "line_manager",
@@ -47,18 +54,29 @@ export const addComplaint = async (complaint) => {
       payload.witness_ids = [complaint.witnessId];
     }
   }
-  // do NOT send incident_date/frequency/respondent_id at all for "general" —
-  // the doc says respondent_id on a general complaint is actively rejected
 
   console.log("Submitting complaint payload:", payload);
 
-  const token_header = { Authorization: `Bearer ${token}` };
+  if (USE_MOCK_DATA) {
+    const newComplaint = {
+      id: nextMockId++,
+      ...payload,
+      status: "Pending",
+      stage: "N/A",
+      decision: "N/A",
+      reporter_id: 1,
+      created_at: new Date().toISOString(),
+    };
+    mockComplaints.unshift(newComplaint);
+    return mockDelay({ data: newComplaint });
+  }
 
+  const token = await getAccessToken();
   const res = await fetch(`${BASE_URL}/api/v1/app/complaints`, {
     method: "POST",
     headers: {
       "Content-Type": "application/json",
-      ...token_header,
+      Authorization: `Bearer ${token}`,
     },
     body: JSON.stringify(payload),
   });
@@ -71,35 +89,22 @@ export const addComplaint = async (complaint) => {
 
   return res.json();
 };
+
 export const getComplaintsAgainstEmployee = async () => {
   return getComplaints("against_me");
 };
 
-// export const getComplaintTaggedToHr = async () => {
-//   const token = await getAccessToken();
-//   const res = await fetch(`${BASE_URL}/api/v1/app/complaints`, {
-//     headers: {
-//       Authorization: `Bearer ${token}`,
-//     },
-//   });
-//   if (!res.ok) {
-//     throw new Error("Failed to fetch complaints tagged to Hr");
-//   }
-//   const json = await res.json();
-//   const complaints = json.data ?? json.results ?? json;
-//   console.log("Field names on first complaint:", Object.keys(complaints[0])); // temp debug
-//   return complaints.filter(
-//     (complaint) =>
-//       complaint.visibility === "hr" || complaint.visibility === "both",
-//   );
-// };
-
 export const getComplaintTaggedToHr = async () => {
+  if (USE_MOCK_DATA) {
+    const filtered = mockComplaints.filter(
+      (c) => c.visibility === "hr" || c.visibility === "both",
+    );
+    return mockDelay(filtered);
+  }
+
   const token = await getAccessToken();
   const res = await fetch(`${BASE_URL}/api/v1/app/complaints`, {
-    headers: {
-      Authorization: `Bearer ${token}`,
-    },
+    headers: { Authorization: `Bearer ${token}` },
   });
   if (!res.ok) {
     throw new Error("Failed to fetch complaints tagged to Hr");
@@ -108,7 +113,6 @@ export const getComplaintTaggedToHr = async () => {
   return json.data ?? json.results ?? json;
 };
 
-// TEMPORARY — no DELETE endpoint confirmed in the backend docs yet.
 export const deleteComplaint = async () => {
   throw new Error("Delete is not yet supported by the backend.");
 };

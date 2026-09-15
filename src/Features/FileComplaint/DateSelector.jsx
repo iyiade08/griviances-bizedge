@@ -27,7 +27,7 @@ const DateSelector = ({ chosenDate, setChosenDate }) => {
         <span className={chosenDate ? "text-[#000]" : "text-[#878787]"}>
           {chosenDate ? formatDate(chosenDate) : "Choose Date"}
         </span>
-        <Calendar className="w-4 h-4 text-[#878787]" />
+        <Calendar className="w-4 h-4 font-sans text-[#878787]" />
       </button>
 
       <DatePickerModal

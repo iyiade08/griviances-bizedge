@@ -43,13 +43,13 @@ const DailyAttendance = () => {
           </div>
 
           {/* clock in time pill */}
-          <div className="flex items-center justify-center gap-1 self-center  border-y border-[#2898A4] bg-white px-4 py-2">
+          <div className="flex items-center justify-center gap-1 self-center  border-y border-[#4069D0] bg-white px-4 py-2">
             <p className="text-xs text-[#878787]">Clock in time</p>
             <span className="text-xs font-medium text-[#545454]">00:00</span>
           </div>
 
           {/* clock in button */}
-          <button className="w-full rounded-lg bg-[#2898A4] py-2 px-4 font-semibold text-white">
+          <button className="w-full rounded-lg bg-[#4069D0] py-2 px-4 font-semibold text-white">
             Clock in
           </button>
 
@@ -59,7 +59,7 @@ const DailyAttendance = () => {
               onClick={() => setActiveTab("status")}
               className={
                 activeTab === "status"
-                  ? "rounded-full bg-[#FAFAFA] px-4 py-1 text-sm font-medium text-[#2898A4]"
+                  ? "rounded-full bg-[#FAFAFA] px-4 py-1 text-sm font-sans font-semibold text-[#2898A4]"
                   : "text-sm text-[#545454] px-4 py-1 font-medium"
               }
             >

@@ -72,7 +72,7 @@ const SelectPersonModal = ({
           {loading ? (
             <Spinner loading={loading} />
           ) : employees.length === 0 ? (
-            <p className="text-sm text-[#878787] text-center py-4">
+            <p className="text-sm text-[#878787] font-sans text-center py-4">
               No employees found.
             </p>
           ) : (
@@ -81,7 +81,7 @@ const SelectPersonModal = ({
                 type="button"
                 key={employee.id}
                 onClick={() => setSelectedEmployee(employee)}
-                className={`flex items-center justify-between py-3 px-2 rounded-md transition-colors ${
+                className={`flex items-center justify-between font-sans  py-3 px-2 rounded-md transition-colors ${
                   selectedEmployee?.id === employee.id
                     ? "bg-[#EAF8FA]"
                     : "hover:bg-gray-50"
@@ -94,12 +94,12 @@ const SelectPersonModal = ({
                       className="w-9 h-9 rounded-full object-cover"
                     />
                   ) : (
-                    <span className="w-9 h-9 rounded-full bg-[#FDEDCE] text-[#946405] font-semibold flex items-center justify-center text-sm">
+                    <span className="w-9 h-9 rounded-full font-sans bg-[#FDEDCE] text-[#946405] font-semibold flex items-center justify-center text-sm">
                       {employee.full_name[0]}
                     </span>
                   )}
                   <div className="flex flex-col items-start">
-                    <p className="text-sm font-semibold text-[#000]">
+                    <p className="text-sm font-sans font-semibold text-[#000]">
                       {employee.full_name}
                     </p>
                     <p className="text-xs text-[#878787]">

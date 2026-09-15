@@ -73,7 +73,7 @@ const DatePickerModal = ({ isOpen, onClose, onSubmit, initialDate }) => {
       <div className="bg-white rounded-2xl shadow-xl w-full max-w-sm p-6">
         {/* Header */}
         <div className="flex items-center justify-between mb-5">
-          <p className="text-lg font-bold text-[#000]">Select Date</p>
+          <p className="text-lg font-bold font-sans text-[#000]">Select Date</p>
           <button type="button" onClick={onClose}>
             <X className="w-5 h-5 text-[#545454]" />
           </button>
@@ -102,7 +102,7 @@ const DatePickerModal = ({ isOpen, onClose, onSubmit, initialDate }) => {
               onClick={goNextMonth}
               className="p-1 rounded-md hover:bg-gray-100 transition-colors"
             >
-              <ChevronRight className="w-4 h-4 text-[#2898A4]" />
+              <ChevronRight className="w-4 h-4 font-sans text-[#2898A4]" />
             </button>
           </div>
         </div>
@@ -112,7 +112,7 @@ const DatePickerModal = ({ isOpen, onClose, onSubmit, initialDate }) => {
           {dayLabels.map((label) => (
             <p
               key={label}
-              className="text-xs text-[#878787] text-center font-medium"
+              className="text-xs text-[#878787] font-sans text-center font-medium"
             >
               {label}
             </p>
@@ -130,7 +130,7 @@ const DatePickerModal = ({ isOpen, onClose, onSubmit, initialDate }) => {
                 onClick={() => setSelectedDate(cell.date)}
                 className={`h-9 w-9 mx-auto flex items-center justify-center rounded-full text-sm transition-colors
                   ${!cell.currentMonth ? "text-[#C4C4C4]" : "text-[#000]"}
-                  ${selected ? "bg-[#2898A4] text-white font-semibold" : "hover:bg-gray-100"}
+                  ${selected ? "bg-[#2898A4] text-white font-sans font-semibold" : "hover:bg-gray-100"}
                   ${isToday(cell.date) && !selected ? "border border-[#2898A4]" : ""}
                 `}
               >
@@ -144,7 +144,7 @@ const DatePickerModal = ({ isOpen, onClose, onSubmit, initialDate }) => {
         <button
           type="button"
           onClick={() => onSubmit(selectedDate)}
-          className="w-full bg-[#2898A4] text-white font-semibold py-3 rounded-lg hover:bg-[#237884] transition-colors"
+          className="w-full bg-[#2898A4] text-white font-sans font-semibold py-3 rounded-lg hover:bg-[#237884] transition-colors"
         >
           Submit
         </button>

@@ -28,20 +28,20 @@ const ComplaintTypeSelect = ({ selected, setSelected }) => {
 
   return (
     <div className="flex flex-col gap-y-1 ">
-      <p className="text-base font-semibold">Select complaint type*</p>
+      <p className="text-base font-sans font-semibold">Select complaint type*</p>
 
       <div className="relative" ref={dropdownRef} aria-required>
         <button
           type="button"
           onClick={() => setIsOpen((prev) => !prev)}
-          className="w-full flex items-center justify-between border border-[#E1E1E1] rounded-md px-4 py-3 text-left"
+          className="w-full flex font-sans items-center justify-between border border-[#E1E1E1] rounded-md px-4 py-3 text-left"
         >
           <span className={selected ? "text-[#000]" : "text-[#878787]"}>
             {selectedLabel || "Select complaint type*"}
           </span>
           <ChevronDown
             size={18}
-            className={`text-[#878787] transition-transform duration-200 ${
+            className={`text-[#878787] font-sans transition-transform duration-200 ${
               isOpen ? "rotate-180" : ""
             }`}
           />
@@ -57,7 +57,7 @@ const ComplaintTypeSelect = ({ selected, setSelected }) => {
                   setSelected(type.value);
                   setIsOpen(false);
                 }}
-                className={`w-full text-left px-4 py-3 text-sm transition-colors ${
+                className={`w-full text-left font-sans px-4 py-3 text-sm transition-colors ${
                   selected === type.value
                     ? "bg-[#EAF8FA] text-[#2898A4]"
                     : "text-gray-700 hover:bg-gray-50"

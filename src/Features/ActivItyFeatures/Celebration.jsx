@@ -113,13 +113,15 @@ const Celebration = () => {
         celebration
       </p>
       <div className="bg-[#E1E1E1] h-12 rounded-full flex items-center mx-2">
-        <span className="bg-[#fff] text-[#000] ml-2 capitalize  text-base font-semibold py-2 px-6 rounded-full text-center">
+        <span className="bg-[#fff] text-[#000] ml-2 capitalize  text-base font-sans font-semibold py-2 px-6 rounded-full text-center">
           birthday
         </span>
       </div>
       <div className="flex flex-col mt-10 w-full ">
         <div className="flex justify-between p-2 z-10 mb-2 bg-[#fff]">
-          <p className="text-[#878787] text-[14px] capitalize">Today</p>
+          <p className="text-[#878787] font-sans text-[14px] capitalize">
+            Today
+          </p>
           <button onClick={next}>
             <FaChevronUp className="w-[9px] h-[16px] text-[#000]" />
           </button>
@@ -153,10 +155,10 @@ const Celebration = () => {
                     className="w-[36px] h-[36px] object-cover rounded-full ring-0"
                   />
                   <span className="flex flex-col">
-                    <p className="text-[14px] text-[#545454] capitalize">
+                    <p className="text-[14px] font-sans font-bold text-[#545454] capitalize">
                       {birthday.name}
                     </p>
-                    <p className="text-[10px] text-[#545454] capitalize">
+                    <p className="text-[10px] font-sans font-semibold  font-base text-[#545454] capitalize">
                       {birthday.role}
                     </p>
                   </span>

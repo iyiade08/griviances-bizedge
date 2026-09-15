@@ -31,26 +31,26 @@ const ComplaintRow = ({
           onChange={onCheck}
           className="w-4 h-4 rounded accent-[#2898A4] border-gray-300 cursor-pointer"
         />
-        <span className="text-sm font-black-sans border-border-500 text-gray-700">
+        <span className="text-sm font-sans font-black-sans border-border-500 text-gray-700">
           {item.dateReported}
         </span>
       </div>
-      <p className="w-[13%] font-black-sans text-sm text-gray-700">
+      <p className="w-[13%] font-sans text-sm text-gray-700">
         {item.complaintType}
       </p>
-      <p className="w-[13%] font-black-sans text-sm text-gray-700">
+      <p className="w-[13%] font-sans text-sm text-gray-700">
         {item.filedAgainst || "N/A"}
       </p>
-      <p className="w-[13%] text-sm font-black-sans text-gray-700">
+      <p className="w-[13%] text-sm font-sans text-gray-700">
         {item.witness || "N/A"}
       </p>
-      <p className="w-[13%] text-sm font-black-sans text-gray-700 capitalize">
+      <p className="w-[13%] text-sm font-sans text-gray-700 capitalize">
         {item.status}
       </p>
-      <p className="w-[13%] text-sm font-black-sans text-gray-700">
+      <p className="w-[13%] text-sm font-sans text-gray-700">
         {item.stage || "N/A"}
       </p>
-      <p className="w-[13%] text-sm font-black-sans text-gray-700">
+      <p className="w-[13%] text-sm font-sans text-gray-700">
         {item.decision || "N/A"}
       </p>
       <div className="w-[6%] flex justify-end relative" ref={menuRef}>
@@ -63,7 +63,7 @@ const ComplaintRow = ({
             <button
               type="button"
               onClick={onDelete}
-              className="w-full text-left px-4 py-2 text-sm text-red-600 hover:bg-red-50 transition-colors"
+              className="w-full text-left px-4 py-2 font-sans text-sm text-red-600 hover:bg-red-50 transition-colors"
             >
               Delete
             </button>

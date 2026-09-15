@@ -28,13 +28,13 @@ const MoreActionsDropdown = () => {
       <div className="flex rounded-lg overflow-hidden">
         <button
           onClick={() => setIsOpen((prev) => !prev)}
-          className="bg-[#2898A4] text-white font-semibold px-6 py-2 border-r-2 border-white hover:bg-[#237884] transition-colors"
+          className="bg-[#4069D0] font-sans text-white font-semibold px-6 py-2 border-r-2 border-white hover:bg-[#4069D0] transition-colors"
         >
           More Actions
         </button>
         <button
           onClick={() => setIsOpen((prev) => !prev)}
-          className="bg-[#2898A4] text-white px-2 py-2 border-l-2 border-l-white hover:bg-[#237884] transition-colors"
+          className="bg-[#4069D0] text-white font-sans px-2 py-2 border-l-2 border-l-white hover:bg-[#4069D0] transition-colors"
         >
           <ChevronDown
             size={18}
@@ -44,7 +44,7 @@ const MoreActionsDropdown = () => {
       </div>
 
       {isOpen && (
-        <div className="absolute right-0 mt-2 w-56 capitalize bg-white rounded-xl shadow-lg border border-gray-100 overflow-hidden z-20">
+        <div className="absolute right-0 mt-2 w-56 font-sans capitalize bg-white rounded-xl shadow-lg border border-gray-100 overflow-hidden z-20">
           {menuItems.map((item, index) => (
             <button
               key={item.label}
@@ -52,7 +52,7 @@ const MoreActionsDropdown = () => {
                 item.onClick();
                 setIsOpen(false);
               }}
-              className={`w-full text-left px-4 py-3 text-gray-700 hover:bg-gray-50 transition-colors ${
+              className={`w-full text-left px-4 py-3 text-gray-700 font-sans hover:bg-gray-50 transition-colors ${
                 index !== menuItems.length - 1 ? "border-b border-gray-100" : ""
               }`}
             >

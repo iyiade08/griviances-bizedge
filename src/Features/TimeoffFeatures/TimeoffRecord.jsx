@@ -41,8 +41,8 @@ const TimeoffRecord = () => {
           timeoff record{" "}
         </p>
         <button>
-          <p className="text-[12px] text-[#2898A4] capitalize">
-            view all records
+          <p className="text-[10px] text-[#2898A4] capitalize">
+            view all record
           </p>
         </button>
       </div>
@@ -57,7 +57,7 @@ const TimeoffRecord = () => {
           }
         >
           <p className="text-[#000] ">upcoming</p>
-          <span className="w-6 h-6 rounded-full text-sm bg-[#FF6666] text-[#fff] flex items-center justify-center">
+          <span className="w-6 h-6 rounded-full text-sm font bg-[#FF6666] text-[#fff] flex items-center justify-center">
             3
           </span>
         </button>
@@ -70,7 +70,7 @@ const TimeoffRecord = () => {
           }
         >
           <p className="text-[#000] ">ongoing</p>
-          <span className="w-6 h-6 rounded-full text-sm bg-[#FF6666] text-[#fff] flex items-center justify-center">
+          <span className="w-6 h-6 rounded-full text-sm bg-[#FF6666] font-sans text-[#fff] flex items-center justify-center">
             3
           </span>
         </button>
@@ -90,10 +90,10 @@ const TimeoffRecord = () => {
                   className="w-[36px] h-[36px] ring-0 object-cover rounded-full"
                 />
                 <span className="flex flex-col items-start">
-                  <p className="text-[14px] font-semibold capitalize text-[#000]">
+                  <p className="text-[14px]  font-sans font-semibold capitalize text-[#000]">
                     {timeoffRecord.name}
                   </p>
-                  <p className="text-sm capitalize text-[#545454]">
+                  <p className="text-sm font-sans font-semibold capitalize text-[#545454]">
                     {timeoffRecord.role}
                   </p>
                 </span>
@@ -108,7 +108,7 @@ const TimeoffRecord = () => {
                 <p className="text-[#545454] border-r border-r-[#878787] pr-2">
                   Start Date: <strong>{timeoffRecord.startday}</strong>
                 </p>
-                <p className="text-[#545454] pl-1">
+                <p className="text-[#545454] font-sans pl-1">
                   End Date: <strong>{timeoffRecord.endday}</strong>
                 </p>
               </span>
