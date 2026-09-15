@@ -3,16 +3,53 @@ import { X, Search, ChevronDown } from "lucide-react";
 import { getEmployees } from "../../utils/api";
 import Spinner from "../../component/Spinner.jsx";
 
+const EMPTY_PEOPLE = [];
+
 const SelectPersonModal = ({
   isOpen,
   onClose,
   onSubmit,
   title = "Select Employee",
+  confirmLabel,
+  multiple = false,
+  selectedPeople = EMPTY_PEOPLE,
 }) => {
   const [searchTerm, setSearchTerm] = useState("");
   const [selectedEmployee, setSelectedEmployee] = useState(null);
+  const [selectedEmployees, setSelectedEmployees] = useState(selectedPeople);
   const [employees, setEmployees] = useState([]);
   const [loading, setLoading] = useState(false);
+
+  const getEmployeeName = (employee) =>
+    employee.full_name ||
+    employee.name ||
+    `${employee.first_name || ""} ${employee.last_name || ""}`.trim() ||
+    "Unknown Employee";
+
+  const getEmployeeRole = (employee) =>
+    employee.role_title ||
+    employee.job_title ||
+    employee.role ||
+    employee.email ||
+    "";
+
+  const isSelected = (employee) =>
+    multiple
+      ? selectedEmployees.some((item) => item.id === employee.id)
+      : selectedEmployee?.id === employee.id;
+
+  const toggleEmployee = (employee) => {
+    if (!multiple) {
+      setSelectedEmployee(employee);
+      return;
+    }
+
+    setSelectedEmployees((current) =>
+      current.some((item) => item.id === employee.id)
+        ? current.filter((item) => item.id !== employee.id)
+        : [...current, employee],
+    );
+  };
 
   useEffect(() => {
     if (!isOpen) return;
@@ -80,30 +117,31 @@ const SelectPersonModal = ({
               <button
                 type="button"
                 key={employee.id}
-                onClick={() => setSelectedEmployee(employee)}
                 className={`flex items-center justify-between font-sans  py-3 px-2 rounded-md transition-colors ${
-                  selectedEmployee?.id === employee.id
+                  isSelected(employee)
                     ? "bg-[#EAF8FA]"
                     : "hover:bg-gray-50"
                 } ${index !== employees.length - 1 ? "border-b border-gray-100" : ""}`}
+                onClick={() => toggleEmployee(employee)}
               >
                 <div className="flex items-center gap-3">
                   {employee.avatar_url ? (
                     <img
                       src={employee.avatar_url}
+                      alt={getEmployeeName(employee)}
                       className="w-9 h-9 rounded-full object-cover"
                     />
                   ) : (
                     <span className="w-9 h-9 rounded-full font-sans bg-[#FDEDCE] text-[#946405] font-semibold flex items-center justify-center text-sm">
-                      {employee.full_name[0]}
+                      {getEmployeeName(employee)[0]}
                     </span>
                   )}
                   <div className="flex flex-col items-start">
                     <p className="text-sm font-sans font-semibold text-[#000]">
-                      {employee.full_name}
+                      {getEmployeeName(employee)}
                     </p>
                     <p className="text-xs text-[#878787]">
-                      {employee.role_title}
+                      {getEmployeeRole(employee)}
                     </p>
                   </div>
                 </div>
@@ -118,14 +156,14 @@ const SelectPersonModal = ({
         {/* Submit */}
         <button
           type="button"
-          disabled={!selectedEmployee}
+          disabled={multiple ? selectedEmployees.length === 0 : !selectedEmployee}
           onClick={() => {
-            onSubmit(selectedEmployee);
+            onSubmit(multiple ? selectedEmployees : selectedEmployee);
             onClose();
           }}
           className="w-full bg-[#2898A4] disabled:bg-gray-300 text-white font-semibold py-3 rounded-lg hover:bg-[#237884] transition-colors"
         >
-          {title}
+          {confirmLabel || title}
         </button>
       </div>
     </div>

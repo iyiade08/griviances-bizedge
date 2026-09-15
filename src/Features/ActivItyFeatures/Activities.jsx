@@ -38,9 +38,9 @@ const Activities = ({ className }) => {
         </span>
       </div>
       <div className="flex flex-col space-y-3">
-        {activityTabs.map((activityTab) => (
+        {activityTabs.map((activityTab, index) => (
           <div
-            key={activityTab.id}
+            key={`${activityTab.name}-${index}`}
             className="bg-[#fff] flex shadow-lg rounded-lg border p-4 z-10 w-full justify-between"
           >
             <p className="text-[#545454] text-sm leading-relaxed">

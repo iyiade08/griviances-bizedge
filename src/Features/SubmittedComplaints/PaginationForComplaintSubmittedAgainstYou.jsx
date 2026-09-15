@@ -1,5 +1,3 @@
-import React from "react";
-
 const PaginationForComplaintSubmittedAgainstYou = () => {
   return <div>PaginationForComplaintSubmittedAgainstYou</div>;
 };

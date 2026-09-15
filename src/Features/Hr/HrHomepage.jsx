@@ -26,17 +26,20 @@ const HrHomepage = () => {
     },
     {
       value: "pending complaints",
-      count: complaints.filter((c) => c.status === "pending").length,
+      count: complaints.filter((c) => c.status?.toLowerCase() === "pending")
+        .length,
       BgColor: "#FFE7E7",
     },
     {
       value: "open complaints",
-      count: complaints.filter((c) => c.status === "open").length,
+      count: complaints.filter((c) => c.status?.toLowerCase() === "open")
+        .length,
       BgColor: "#FDEDCE",
     },
     {
       value: "closed complaints",
-      count: complaints.filter((c) => c.status === "closed").length,
+      count: complaints.filter((c) => c.status?.toLowerCase() === "closed")
+        .length,
       BgColor: "#E0EEF0",
     },
   ];

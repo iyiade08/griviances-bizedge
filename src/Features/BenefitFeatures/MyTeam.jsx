@@ -25,9 +25,9 @@ const MyTeam = () => {
   return (
     <div className=" flex flex-col w-[337px] rounded-xl border p-2 bg-[#fff] shadow-xl">
       <p className="text-[20px] font-bold capitalize">my teams</p>
-      {founders.map((founder) => (
+      {founders.map((founder, index) => (
         <div
-          key={founder.id}
+          key={`${founder.name}-${index}`}
           className="bg-[#E1E1E1]/50 py-2 flex mb-3 justify-between rounded-lg pl-3 mx-2 shadow-lg"
         >
           <span className="flex gap-2 items-center">

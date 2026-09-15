@@ -1,5 +1,5 @@
 import { useState } from "react";
-import { ChevronLeft, ChevronRight, X, Calendar } from "lucide-react";
+import { ChevronLeft, ChevronRight, X } from "lucide-react";
 
 const DatePickerModal = ({ isOpen, onClose, onSubmit, initialDate }) => {
   const [viewDate, setViewDate] = useState(initialDate || new Date());

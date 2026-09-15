@@ -1,4 +1,4 @@
-import { useState } from "react";
+import { useRef, useState } from "react";
 import { FaArrowLeft, FaCircleInfo } from "react-icons/fa6";
 import { Link, useNavigate } from "react-router-dom";
 import { toast } from "react-toastify";
@@ -11,24 +11,57 @@ import SelectEmployee from "../Features/FileComplaint/SelectEmployee";
 import { addComplaint } from "../utils/mockComplaints";
 import { useAuth } from "../context/AuthContext";
 
+const ChoiceButton = ({ active, onClick, children }) => (
+  <button
+    type="button"
+    onClick={onClick}
+    className="flex items-center gap-2 focus:outline-none"
+  >
+    <span
+      className={`flex h-4 w-4 items-center justify-center rounded-full border-2 ${
+        active ? "border-[#2898A4]" : "border-[#6F6F6F]"
+      }`}
+    >
+      {active && <span className="h-2 w-2 rounded-full bg-[#2898A4]" />}
+    </span>
+    <span
+      className={`text-base ${
+        active ? "font-semibold text-[#2898A4]" : "font-medium text-[#545454]"
+      }`}
+    >
+      {children}
+    </span>
+  </button>
+);
+
+const ErrorText = ({ children }) =>
+  children ? <p className="text-xs text-[#FF6666]">{children}</p> : null;
+
 const ComplaintsPage = () => {
   const navigate = useNavigate();
+  const fileInputRef = useRef(null);
   const { user } = useAuth();
   const isHr = user?.is_hr;
 
   const [activeTab, setActiveTab] = useState("general complaint");
   const [showinfo, setShowInfo] = useState(false);
   const [selectedRecipient, setSelectedRecipient] = useState("hr");
-  const [activeFrequency, setActiveFrequency] = useState("one time");
+  const [activeFrequency, setActiveFrequency] = useState("one_time");
   const [selectedComplaintType, setSelectedComplaintType] = useState("");
   const [dateChosen, setDateChosen] = useState(null);
   const [description, setDescription] = useState("");
   const [filedAgainstEmployee, setFiledAgainstEmployee] = useState(null);
-  const [witness, setWitness] = useState(null);
+  const [witnesses, setWitnesses] = useState([]);
+  const [occurrenceCount, setOccurrenceCount] = useState("");
+  const [documents, setDocuments] = useState([]);
+  const [errors, setErrors] = useState({});
 
   // HR-only fields
-  const [filingFor, setFilingFor] = useState("employee"); // "employee" | "company"
+  const [filingFor, setFilingFor] = useState("employee");
   const [complainantEmployee, setComplainantEmployee] = useState(null);
+
+  const isEmployeeComplaint = activeTab === "an employee";
+  const isRepeatBehavior = activeFrequency === "repeat_behavior";
 
   const recipients = [
     { value: "hr", label: "HR" },
@@ -36,8 +69,72 @@ const ComplaintsPage = () => {
     { value: "both", label: "Both" },
   ];
 
+  const clearError = (key) => {
+    setErrors((current) => {
+      const next = { ...current };
+      delete next[key];
+      return next;
+    });
+  };
+
+  const handleComplaintKindChange = (complaintKind) => {
+    setActiveTab(complaintKind);
+    setSelectedComplaintType("");
+    setErrors({});
+
+    if (complaintKind === "general complaint") {
+      setFiledAgainstEmployee(null);
+      setWitnesses([]);
+      setOccurrenceCount("");
+      setActiveFrequency("one_time");
+    }
+  };
+
+  const validateForm = () => {
+    const nextErrors = {};
+
+    if (!selectedComplaintType) {
+      nextErrors.complaintType =
+        "This is a compulsory field. Select complaint type";
+    }
+
+    if (isEmployeeComplaint && !filedAgainstEmployee) {
+      nextErrors.employee = "This is a compulsory field. Select employee";
+    }
+
+    if (!description.trim()) {
+      nextErrors.description = isEmployeeComplaint
+        ? "This is a compulsory field. Enter description"
+        : "This is a compulsory field. Provide description";
+    }
+
+    if (isEmployeeComplaint && !dateChosen) {
+      nextErrors.date = isRepeatBehavior
+        ? "This is a compulsory field. Select most recent date"
+        : "This is a compulsory field. Select date of incident";
+    }
+
+    if (isEmployeeComplaint && isRepeatBehavior && !occurrenceCount.trim()) {
+      nextErrors.occurrenceCount = "This is a compulsory field. Enter a number";
+    }
+
+    if (isHr && filingFor === "employee" && !complainantEmployee) {
+      nextErrors.complainant = "This is a compulsory field. Select complainant";
+    }
+
+    return nextErrors;
+  };
+
   const handleSubmitComplaint = async (e) => {
     e.preventDefault();
+    const validationErrors = validateForm();
+    setErrors(validationErrors);
+
+    if (Object.keys(validationErrors).length > 0) {
+      toast.error("Please complete the required fields");
+      return;
+    }
+
     try {
       await addComplaint({
         complaintType: selectedComplaintType,
@@ -45,8 +142,11 @@ const ComplaintsPage = () => {
         description,
         submittedTo: activeTab,
         recipient: selectedRecipient,
+        frequency: activeFrequency,
+        occurrenceCount: occurrenceCount.trim(),
         filedAgainstId: filedAgainstEmployee ? filedAgainstEmployee.id : null,
-        witnessId: witness ? witness.id : null,
+        witnessIds: witnesses.map((witness) => witness.id),
+        documents: documents.map((file) => file.name),
         // HR-only
         isHr,
         filingFor: isHr ? filingFor : null,
@@ -63,287 +163,275 @@ const ComplaintsPage = () => {
     }
   };
 
-  const isFormValid =
-    selectedComplaintType.trim() !== "" &&
-    description.trim() !== "" &&
-    dateChosen !== null &&
-    (activeTab !== "an employee" || filedAgainstEmployee !== null) &&
-    (!isHr || filingFor !== "employee" || complainantEmployee !== null);
+  const handleDocumentChange = (event) => {
+    const selectedFiles = Array.from(event.target.files || []);
+    setDocuments((current) => [...current, ...selectedFiles]);
+    event.target.value = "";
+  };
+
+  const removeDocument = (indexToRemove) => {
+    setDocuments((current) =>
+      current.filter((_, index) => index !== indexToRemove),
+    );
+  };
+
+  const descriptionLabel = isEmployeeComplaint
+    ? "Description of Incident*"
+    : "Provide description of complaint in details*";
+  const dateLabel = isEmployeeComplaint
+    ? isRepeatBehavior
+      ? "Most recent date of incident*"
+      : "Date of Incident*"
+    : "Incident Date -  (If Date related)";
 
   return (
     <div className="mt-40 min-h-screen genLayout">
       <form
         onSubmit={handleSubmitComplaint}
-        className="w-[45%] z-50 shadow-lg mx-auto p-4 flex flex-col space-y-2"
+        className="mx-auto flex w-[480px] max-w-full flex-col space-y-8"
       >
-        <div className="flex flex-col gap-y-3 mb-6 items-start pb-6 border-b border-b-[#E1E1E1]">
-          <Link to="/" className="flex gap-1 items-center">
-            <FaArrowLeft className="w-4 text-[#545454]/50 h-4 inline" />
-            <p className="text-[#545454]">back</p>
+        <div className="flex flex-col items-start gap-y-3 border-b border-b-[#E1E1E1] pb-5">
+          <Link to="/" className="flex items-center gap-2">
+            <FaArrowLeft className="h-4 w-4 text-[#545454]" />
+            <p className="text-[#545454]">Back</p>
           </Link>
           <div className="flex flex-col gap-y-1">
-            <p className="text-[#000] capitalize font-bold text-xl">
-              file a complaint
-            </p>
-            <p className="text-base capitalize text-[#878787]">
+            <p className="text-xl font-bold text-[#000]">File A Complaint</p>
+            <p className="text-base text-[#878787]">
               Make a grievance about an employee or general working conditions
             </p>
           </div>
         </div>
 
-        <div className="flex flex-col border p-2 gap-y-2 ">
+        <div className="flex flex-col gap-y-5">
           {isHr && (
-            <div className="flex flex-col gap-y-3 mb-3 pb-3 border-b border-b-[#E1E1E1]">
-              <div className="flex flex-col gap-y-1">
+            <div className="flex flex-col gap-y-3 border-b border-b-[#E1E1E1] pb-4">
+              <div className="flex flex-col gap-y-2">
                 <p className="text-base font-semibold">
                   Is this complaint for an employee or on behalf of the
                   company?*
                 </p>
-                <div className="flex items-center gap-x-20 pl-10 h-12 bg-[#E1E1E1] rounded-md">
-                  <button
-                    type="button"
+                <div className="flex h-12 items-center gap-x-16 rounded-md border border-[#E1E1E1] bg-[#F4F4F4] px-5">
+                  <ChoiceButton
+                    active={filingFor === "employee"}
                     onClick={() => setFilingFor("employee")}
-                    className="flex items-center gap-2"
                   >
-                    <div
-                      className={
-                        filingFor === "employee"
-                          ? "w-4 h-4 ring-2 ring-[#2898A4] rounded-full bg-[#2898A4]"
-                          : "w-4 h-4 ring-1 ring-gray-500 rounded-full"
-                      }
-                    ></div>
-                    <p className="text-[#000]/50 capitalize text-base">
-                      for employee
-                    </p>
-                  </button>
-                  <button
-                    type="button"
+                    For Employee
+                  </ChoiceButton>
+                  <ChoiceButton
+                    active={filingFor === "company"}
                     onClick={() => setFilingFor("company")}
-                    className="flex items-center gap-2"
                   >
-                    <div
-                      className={
-                        filingFor === "company"
-                          ? "w-4 h-4 ring-2 ring-[#2898A4] rounded-full bg-[#2898A4]"
-                          : "w-4 h-4 ring-1 ring-gray-500 rounded-full"
-                      }
-                    ></div>
-                    <p className="text-[#000]/50 capitalize text-base">
-                      on behalf of the company
-                    </p>
-                  </button>
+                    On behalf of the company
+                  </ChoiceButton>
                 </div>
               </div>
 
               {filingFor === "employee" && (
-                <div className="flex flex-col gap-1">
-                  <p className="text-base font-semibold">Select Complainant*</p>
-                  <p className="text-sm text-[#878787]">
-                    Employee whom you are filing a complaint on behalf of
-                  </p>
-                  <SelectEmployee
-                    selectedEmployee={complainantEmployee}
-                    setSelectedEmployee={setComplainantEmployee}
-                  />
-                </div>
+                <SelectEmployee
+                  label="Select Complainant*"
+                  placeholder="Select Employee"
+                  selectedEmployee={complainantEmployee}
+                  setSelectedEmployee={(employee) => {
+                    setComplainantEmployee(employee);
+                    clearError("complainant");
+                  }}
+                  error={errors.complainant}
+                />
               )}
             </div>
           )}
 
-          <div className="flex flex-col gap-y-1 mb-3">
+          <div className="flex flex-col gap-y-2">
             <p className="text-base font-semibold">
               Is this a general complaint or it’s about another employee?*
             </p>
-            <div className="flex items-center gap-x-20 pl-10 h-12 bg-[#E1E1E1] rounded-md">
-              <button
-                type="button"
-                onClick={() => setActiveTab("general complaint")}
-                className="flex items-center gap-2"
+            <div className="flex h-12 items-center gap-x-20 rounded-md border border-[#E1E1E1] bg-[#F4F4F4] px-5">
+              <ChoiceButton
+                active={activeTab === "general complaint"}
+                onClick={() => handleComplaintKindChange("general complaint")}
               >
-                <div
-                  className={
-                    activeTab === "general complaint"
-                      ? "w-4 h-4 ring-2 ring-[#2898A4] rounded-full bg-[#2898A4]"
-                      : "w-4 h-4 ring-1 ring-gray-500 rounded-full"
-                  }
-                ></div>
-                <p className="text-[#000]/50 capitalize text-base">
-                  general complaint
-                </p>
-              </button>
-              <button
-                type="button"
-                onClick={() => setActiveTab("an employee")}
-                className="flex items-center gap-2"
+                General Complaint
+              </ChoiceButton>
+              <ChoiceButton
+                active={activeTab === "an employee"}
+                onClick={() => handleComplaintKindChange("an employee")}
               >
-                <div
-                  className={
-                    activeTab === "an employee"
-                      ? "w-4 h-4 ring-2 ring-[#2898A4] rounded-full bg-[#2898A4]"
-                      : "w-4 h-4 ring-1 ring-gray-500 rounded-full"
-                  }
-                ></div>
-                <p className="text-[#000]/50 capitalize text-base">
-                  an employee
-                </p>
-              </button>
+                An Employee
+              </ChoiceButton>
             </div>
           </div>
 
-          {activeTab === "an employee" && (
-            <div className="flex flex-col gap-2">
-              <SelectEmployee
-                selectedEmployee={filedAgainstEmployee}
-                setSelectedEmployee={setFiledAgainstEmployee}
-              />
-            </div>
-          )}
-          <div className="flex flex-col">
-            <SelectComplaintType
-              selected={selectedComplaintType}
-              setSelected={setSelectedComplaintType}
+          {isEmployeeComplaint && (
+            <SelectEmployee
+              selectedEmployee={filedAgainstEmployee}
+              setSelectedEmployee={(employee) => {
+                setFiledAgainstEmployee(employee);
+                clearError("employee");
+              }}
+              error={errors.employee}
             />
-          </div>
+          )}
 
-          {activeTab === "an employee" && (
-            <div className=" flex flex-col border mb-2 ">
-              <span className="flex flex-col gap-2">
-                <p className="text-[#000] capitalize font-bold text-base">
-                  frequency
+          <SelectComplaintType
+            selected={selectedComplaintType}
+            setSelected={(type) => {
+              setSelectedComplaintType(type);
+              clearError("complaintType");
+            }}
+            category={isEmployeeComplaint ? "employee" : "general"}
+            label={
+              isEmployeeComplaint
+                ? "Select Incident you're complaining about*"
+                : "Select complaint type*"
+            }
+            error={errors.complaintType}
+          />
+
+          {isEmployeeComplaint && (
+            <>
+              <div className="flex flex-col gap-2">
+                <p className="text-base font-bold text-[#000]">
+                  {descriptionLabel}
                 </p>
-                <p className="text-sm text-[#000]/50">
-                  Is this a one time or a repeat behavior from the respondent?
-                </p>
-              </span>
-              <div className="flex items-center gap-x-20 pl-10 h-12 bg-[#E1E1E1] rounded-md">
-                <span className="flex items-center gap-2">
-                  <button
-                    type="button"
-                    className="flex items-center gap-2"
-                    onClick={() => setActiveFrequency("one time")}
-                  >
-                    <div
-                      className={
-                        activeFrequency === "one time"
-                          ? "w-4 h-4 ring-2 ring-[#2898A4] rounded-full bg-[#2898A4]"
-                          : "w-4 h-4 ring-1 ring-gray-500 rounded-full"
-                      }
-                    ></div>
-                  </button>
-                  <p className="text-[#000]/50 capitalize text-base">
-                    one time
-                  </p>
-                </span>
-                <span className="flex items-center gap-2">
-                  <button
-                    type="button"
-                    className="flex items-center gap-2"
-                    onClick={() => setActiveFrequency("repeated behaviour")}
-                  >
-                    <div
-                      className={
-                        activeFrequency === "repeated behaviour"
-                          ? "w-4 h-4 ring-2 ring-[#2898A4] rounded-full bg-[#2898A4]"
-                          : "w-4 h-4 ring-1 ring-gray-500 rounded-full"
-                      }
-                    ></div>
-                  </button>
-                  <p className="text-[#000]/50 capitalize text-base">
-                    repeated behaviour
-                  </p>
-                </span>
+                <ErrorText>{errors.description}</ErrorText>
+                <textarea
+                  placeholder="Enter description here"
+                  rows={7}
+                  value={description}
+                  onChange={(e) => {
+                    setDescription(e.target.value);
+                    clearError("description");
+                  }}
+                  className={`w-full rounded-md border px-4 py-3 text-[16px] font-normal focus:outline-none focus:ring-1 focus:ring-[#2898A4] ${
+                    errors.description
+                      ? "border-[#FF6666]"
+                      : "border-[#E1E1E1]"
+                  }`}
+                />
               </div>
-            </div>
-          )}
-          {activeFrequency === "repeated behaviour" && (
-            <div className="flex flex-col">
-              <p className="text-sm ">
-                How many times has this incident occured
-              </p>
-              <input
-                type="text"
-                placeholder="enter a number"
-                className="border border-[#E1E1E1] placeholder:text-base placeholder:text-[#636262]/50 p-2 text-left pl-2 rounded-md outline-none focus:outline-none text-base"
-              />
-            </div>
-          )}
-          <div className="flex mt-3 flex-col">
-            <DateSelector
-              chosenDate={dateChosen}
-              setChosenDate={setDateChosen}
-            />
-          </div>
 
-          <div className="flex mt-3 flex-col gap-2">
-            <p className="text-[#000] text-base font-bold">
-              Provide description of complaint in details*
-            </p>
-            <textarea
-              placeholder="description"
-              rows={8}
-              value={description}
-              onChange={(e) => setDescription(e.target.value)}
-              className="w-full border border-[#E1E1E1] rounded-md px-4 py-3 font-normal focus:outline-none focus:ring-1 focus:ring-[#2898A4] text-[16px]"
-            />
-          </div>
+              <div className="flex flex-col gap-2">
+                <span className="flex flex-col gap-1">
+                  <p className="text-base font-bold text-[#000]">Frequency*</p>
+                  <p className="text-sm text-[#545454]">
+                    Is this a one time or a repeat behavior from the respondent?
+                  </p>
+                </span>
+                <div className="flex h-12 items-center gap-x-16 rounded-md border border-[#E1E1E1] bg-[#F4F4F4] px-5">
+                  <ChoiceButton
+                    active={activeFrequency === "one_time"}
+                    onClick={() => setActiveFrequency("one_time")}
+                  >
+                    One Time
+                  </ChoiceButton>
+                  <ChoiceButton
+                    active={activeFrequency === "repeat_behavior"}
+                    onClick={() => setActiveFrequency("repeat_behavior")}
+                  >
+                    Repeat Behavior
+                  </ChoiceButton>
+                </div>
+              </div>
 
-          {activeTab === "an employee" && (
+              {isRepeatBehavior && (
+                <div className="flex flex-col gap-1">
+                  <p className="text-sm font-semibold">
+                    How many times has this incident occurred *
+                  </p>
+                  <ErrorText>{errors.occurrenceCount}</ErrorText>
+                  <input
+                    type="number"
+                    min="1"
+                    placeholder="Enter a number"
+                    value={occurrenceCount}
+                    onChange={(e) => {
+                      setOccurrenceCount(e.target.value);
+                      clearError("occurrenceCount");
+                    }}
+                    className={`rounded-md border p-3 text-left text-base outline-none placeholder:text-base placeholder:text-[#636262]/50 focus:outline-none ${
+                      errors.occurrenceCount
+                        ? "border-[#FF6666]"
+                        : "border-[#E1E1E1]"
+                    }`}
+                  />
+                </div>
+              )}
+            </>
+          )}
+
+          <DateSelector
+            chosenDate={dateChosen}
+            setChosenDate={(date) => {
+              setDateChosen(date);
+              clearError("date");
+            }}
+            label={dateLabel}
+            error={errors.date}
+          />
+
+          {!isEmployeeComplaint && (
             <div className="flex flex-col gap-2">
-              <SelectWitness
-                selectedWitness={witness}
-                setSelectedWitness={setWitness}
+              <p className="text-base font-bold text-[#000]">
+                {descriptionLabel}
+              </p>
+              <ErrorText>{errors.description}</ErrorText>
+              <textarea
+                placeholder="Description"
+                rows={8}
+                value={description}
+                onChange={(e) => {
+                  setDescription(e.target.value);
+                  clearError("description");
+                }}
+                className={`w-full rounded-md border px-4 py-3 text-[16px] font-normal focus:outline-none focus:ring-1 focus:ring-[#2898A4] ${
+                  errors.description ? "border-[#FF6666]" : "border-[#E1E1E1]"
+                }`}
               />
             </div>
           )}
 
-          <div className="flex mt-3 flex-col gap-2">
-            <span className="flex relative items-center gap-2">
-              <p className="text-[#000] text-base font-bold">
-                Submit complaint to*
+          {isEmployeeComplaint && (
+            <SelectWitness
+              selectedWitnesses={witnesses}
+              setSelectedWitnesses={setWitnesses}
+            />
+          )}
+
+          <div className="flex flex-col gap-2">
+            <span className="relative flex items-center gap-2">
+              <p className="text-base font-bold text-[#000]">
+                {isEmployeeComplaint
+                  ? "Who would you like to send this complaint to"
+                  : "Submit complaint to*"}
               </p>
               <button
                 type="button"
                 onClick={() => setShowInfo((prev) => !prev)}
               >
-                <FaCircleInfo className="w-4 h-4 rounded-full bg-[#2898A4] text-[#fff]" />
+                <FaCircleInfo className="h-4 w-4 rounded-full bg-[#2898A4] text-[#fff]" />
               </button>
               {showinfo && (
-                <p className="absolute bg-[#D6F2F5] top-8 w-72 p-3 rounded-lg text-sm border border-[#2898A4] z-10">
+                <p className="absolute top-8 z-10 w-80 rounded-lg border border-[#2898A4] bg-[#D6F2F5] p-3 text-sm text-[#545454]">
                   All complaints submitted to the HR can only be viewed by the
                   HR while all complaints submitted to the line manager can be
                   viewed by the HR and line manager.
                 </p>
               )}
             </span>
-            <div className="flex flex-col bg-[#E1E1E1] rounded-md p-3 gap-2">
-              <p className="text-[#545454] text-base">
+            <div className="flex flex-col gap-3 rounded-md border border-[#E1E1E1] bg-[#F4F4F4] p-3">
+              <p className="text-base text-[#545454]">
                 Who should be able to see this complaint ?
               </p>
-              <div className="flex gap-4">
+              <div className="flex gap-6">
                 {recipients.map((recipient) => (
-                  <button
-                    type="button"
+                  <ChoiceButton
                     key={recipient.value}
+                    active={selectedRecipient === recipient.value}
                     onClick={() => setSelectedRecipient(recipient.value)}
-                    className="flex items-center gap-2 px-2"
                   >
-                    <span
-                      className={
-                        selectedRecipient === recipient.value
-                          ? "w-4 h-4 rounded-full ring-2 ring-[#2898A4] bg-[#2898A4]"
-                          : "w-4 h-4 rounded-full ring-1 ring-gray-400"
-                      }
-                    ></span>
-                    <p
-                      className={
-                        selectedRecipient === recipient.value
-                          ? "text-base font-semibold text-[#2898A4]"
-                          : "text-base font-medium text-[#000]"
-                      }
-                    >
-                      {recipient.label}
-                    </p>
-                  </button>
+                    {recipient.label}
+                  </ChoiceButton>
                 ))}
               </div>
             </div>
@@ -351,37 +439,66 @@ const ComplaintsPage = () => {
 
           <div className="flex flex-col gap-2">
             <p className="text-base font-bold">Documents (Optional)</p>
-            <div className="flex justify-between items-center border border-dashed border-[#2898A4] bg-[#EAF8FA] rounded-md p-2">
-              <button type="button" className="flex gap-2 items-center">
-                <FileImage className="w-6 h-6 text-[#2898A4]" />
-                <p className="text-[#2898A4] mt-3 text-sm font-semibold">
-                  image.jpg
-                </p>
-              </button>
-              <button type="button">
-                <FaTimes className="w-4 h-4 text-[#2898A4]" />
-              </button>
-            </div>
+            <p className="text-sm text-[#878787]">
+              Add documents or image to your complaint
+            </p>
+            <input
+              ref={fileInputRef}
+              type="file"
+              multiple
+              className="hidden"
+              onChange={handleDocumentChange}
+            />
+            {documents.length === 0 ? (
+              <div className="flex min-h-24 items-center justify-center rounded-md border border-[#E1E1E1] bg-[#FAFAFA] p-4">
+                <button
+                  type="button"
+                  onClick={() => fileInputRef.current?.click()}
+                  className="rounded-md border border-dashed border-[#2898A4] bg-[#EAF8FA] px-8 py-3 font-semibold text-[#2898A4] focus:outline-none"
+                >
+                  Add Document or Image
+                </button>
+              </div>
+            ) : (
+              <div className="flex flex-col gap-2">
+                {documents.map((file, index) => (
+                  <div
+                    key={`${file.name}-${index}`}
+                    className="flex items-center justify-between rounded-md border border-dashed border-[#2898A4] bg-[#EAF8FA] p-2"
+                  >
+                    <span className="flex items-center gap-2">
+                      <FileImage className="h-5 w-5 text-[#2898A4]" />
+                      <span className="text-sm font-semibold text-[#2898A4]">
+                        {file.name}
+                      </span>
+                    </span>
+                    <button
+                      type="button"
+                      onClick={() => removeDocument(index)}
+                      className="focus:outline-none"
+                    >
+                      <FaTimes className="h-4 w-4 text-[#545454]" />
+                    </button>
+                  </div>
+                ))}
+              </div>
+            )}
           </div>
         </div>
 
-        <div className="flex gap-2 mt-3 justify-between items-center">
+        <div className="flex items-center justify-between gap-3 pt-4">
           <button
             type="button"
-            className="text-[#2898A4] bg-[#EAF8FA] capitalize rounded-md px-6 py-2 w-[50%]"
+            onClick={() => navigate(-1)}
+            className="w-1/2 rounded-md bg-[#EAF8FA] px-6 py-3 font-semibold text-[#2898A4] focus:outline-none"
           >
-            cancel
+            Cancel
           </button>
           <button
             type="submit"
-            disabled={!isFormValid}
-            className={
-              isFormValid
-                ? "text-[#fff] bg-[#2898A4] capitalize rounded-md px-6 py-2 w-[50%]"
-                : "text-[#fff] bg-[#2898A4]/40 cursor-not-allowed capitalize rounded-md px-6 py-2 w-[50%]"
-            }
+            className="w-1/2 rounded-md bg-[#2898A4] px-6 py-3 font-semibold text-[#fff] focus:outline-none"
           >
-            file complaint
+            File Complaint
           </button>
         </div>
       </form>

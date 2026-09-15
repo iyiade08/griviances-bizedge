@@ -41,8 +41,13 @@ export { BASE_URL, getAccessToken, USE_MOCK_DATA };
 
 export const getEmployees = async (search = "") => {
   if (USE_MOCK_DATA) {
+    const getEmployeeName = (employee) =>
+      employee.full_name ||
+      employee.name ||
+      `${employee.first_name || ""} ${employee.last_name || ""}`.trim();
+
     const filtered = mockEmployees.filter((e) =>
-      e.name.toLowerCase().includes(search.toLowerCase()),
+      getEmployeeName(e).toLowerCase().includes(search.toLowerCase()),
     );
     return mockDelay(filtered);
   }
