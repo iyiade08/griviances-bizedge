@@ -4,7 +4,10 @@ A role-aware employee grievance management interface built with React and Vite.
 
 **Live demo:** https://griviances-bizedge.vercel.app/
 
-<img width="1920" height="1080" alt="BizEdge Grievances home page" src="https://github.com/user-attachments/assets/127ac2fe-8d96-4968-87e8-45cc5996ba92" />
+<img width="1907" height="909" alt="image" src="https://github.com/user-attachments/assets/2a65f5e3-ef58-4b46-8f29-61efa4bcfd38" />
+<img width="1888" height="896" alt="image" src="https://github.com/user-attachments/assets/6f0b52da-e638-413f-8644-5f8608996feb" />
+
+
 
 It provides employee and HR views for filing complaints, reviewing submitted cases,
 searching and filtering records, and monitoring complaint status.
