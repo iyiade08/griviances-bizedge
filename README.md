@@ -1,6 +1,11 @@
 # BizEdge Grievances
 
 A role-aware employee grievance management interface built with React and Vite.
+
+**Live demo:** https://griviances-bizedge.vercel.app/
+
+<img width="1920" height="1080" alt="BizEdge Grievances home page" src="https://github.com/user-attachments/assets/127ac2fe-8d96-4968-87e8-45cc5996ba92" />
+
 It provides employee and HR views for filing complaints, reviewing submitted cases,
 searching and filtering records, and monitoring complaint status.
 
@@ -112,8 +117,8 @@ Several employee navbar entries point to routes that do not yet exist, including
 ### Installation
 
 ```bash
-git clone <repository-url>
-cd griviances_new
+git clone https://github.com/iyiade08/griviances-bizedge.git
+cd griviances-bizedge
 npm install
 ```
 
@@ -167,13 +172,8 @@ This switch must be changed consistently in both:
 - `src/utils/api.js`
 - `src/utils/mockComplaints.js`
 
-The API base URL is:
-
-```text
-https://bizedge-grievances-api.onrender.com
-```
-
-Both modules currently share the same API host and authentication assumptions.
+The API base URL is configured in `src/utils/api.js`. Both modules currently share
+the same API host and authentication assumptions.
 
 ### Tailwind and styling
 
@@ -196,18 +196,11 @@ Both modules currently share the same API host and authentication assumptions.
 ### Authentication
 
 `getAccessToken()` caches an access token and refreshes it after a `401` response.
-When mock mode is disabled, it currently authenticates with hard-coded demo
-credentials:
-
-```text
-username: bob
-password: demo-password-1
-```
-
-The credentials are development placeholders. They must not be retained or exposed
-in a production build. Production authentication should use secure user login,
-short-lived tokens, HTTP-only cookies or a secure mobile-safe equivalent, and
-server-side authorization.
+When mock mode is disabled, it currently authenticates with demo credentials defined
+in `src/utils/api.js`. These are development placeholders and must not be used in
+production. Production authentication should use secure user login, short-lived
+tokens, HTTP-only cookies or a secure mobile-safe equivalent, and server-side
+authorization.
 
 ### Current endpoints
 
@@ -257,7 +250,7 @@ in-memory complaint array.
 ## Project Structure
 
 ```text
-griviances_new/
+griviances-bizedge/
 ├── public/                         # Public static assets
 ├── src/
 │   ├── assets/                     # Images and navigation icons
